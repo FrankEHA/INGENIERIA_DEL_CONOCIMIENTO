@@ -10,21 +10,21 @@ export const CLASES = {
 }
 
 export const NIVELES_CLIMA = {
-  poco_favorable: { nombre: 'Poco favorable', color: '#4f8a5b', fondo: 'bg-chacra-50', texto: 'text-chacra-700', borde: 'border-chacra-300' },
-  favorable: { nombre: 'Favorable', color: '#c8922e', fondo: 'bg-ocre-100', texto: 'text-ocre-700', borde: 'border-ocre-300' },
-  muy_favorable: { nombre: 'Muy favorable', color: '#b4513a', fondo: 'bg-arcilla-100', texto: 'text-arcilla-700', borde: 'border-arcilla-500' },
+  poco_favorable: { nombre: 'Poco favorable', color: '#2fa084', fondo: 'bg-bien-100', texto: 'text-bien-700', borde: 'border-bien-500' },
+  favorable: { nombre: 'Favorable', color: '#c48a1f', fondo: 'bg-alerta-100', texto: 'text-alerta-700', borde: 'border-alerta-500' },
+  muy_favorable: { nombre: 'Muy favorable', color: '#b4472f', fondo: 'bg-peligro-100', texto: 'text-peligro-700', borde: 'border-peligro-500' },
 }
 
 export const CONFIANZA = {
-  alta: { nombre: 'Alta', descripcion: 'La foto y la descripción coinciden.', color: 'bg-chacra-700', texto: 'text-chacra-700' },
-  media: { nombre: 'Media', descripcion: 'El resultado se basa en una sola fuente.', color: 'bg-ocre-500', texto: 'text-ocre-700' },
-  baja: { nombre: 'Baja', descripcion: 'La foto y la descripción no coinciden.', color: 'bg-arcilla-500', texto: 'text-arcilla-700' },
+  alta: { nombre: 'Alta', descripcion: 'La foto y la descripción coinciden.', color: 'bg-bien-500', texto: 'text-bien-700' },
+  media: { nombre: 'Media', descripcion: 'El resultado se basa en una sola fuente.', color: 'bg-alerta-500', texto: 'text-alerta-700' },
+  baja: { nombre: 'Baja', descripcion: 'La foto y la descripción no coinciden.', color: 'bg-peligro-500', texto: 'text-peligro-700' },
 }
 
 export const RIESGO_PROPAGACION = {
-  alta: { nombre: 'Alto', clase: 'bg-arcilla-100 text-arcilla-700 border-arcilla-500' },
-  media: { nombre: 'Medio', clase: 'bg-ocre-100 text-ocre-700 border-ocre-300' },
-  baja: { nombre: 'Bajo', clase: 'bg-chacra-50 text-chacra-700 border-chacra-300' },
+  alta: { nombre: 'Alto', clase: 'bg-peligro-100 text-peligro-700 border-peligro-500' },
+  media: { nombre: 'Medio', clase: 'bg-alerta-100 text-alerta-700 border-alerta-300' },
+  baja: { nombre: 'Bajo', clase: 'bg-bien-100 text-bien-700 border-bien-300' },
 }
 
 export function porcentaje(p) {

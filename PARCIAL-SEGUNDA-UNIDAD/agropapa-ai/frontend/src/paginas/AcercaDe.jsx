@@ -51,13 +51,13 @@ export default function AcercaDe() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:py-10">
       <h1 className="text-3xl font-semibold sm:text-4xl">Acerca de AgroPapa AI</h1>
-      <p className="mt-3 text-lg text-tierra-700">
+      <p className="mt-3 text-lg text-pizarra">
         Asistente multimodal de monitoreo de la papa para el Valle del Mantaro (Junín, Perú). Trabajo final del curso
-        <strong className="text-tierra-900"> Ingeniería del Conocimiento (IS056B)</strong> de la Escuela de Ingeniería de Sistemas
+        <strong className="text-tinta"> Ingeniería del Conocimiento (IS056B)</strong> de la Escuela de Ingeniería de Sistemas
         de la Universidad Nacional del Centro del Perú.
       </p>
 
-      <div role="note" className="mt-6 rounded-xl border-l-4 border-arcilla-500 bg-arcilla-100 px-4 py-3 text-tierra-900">
+      <div role="note" className="mt-6 rounded-xl border-l-4 border-peligro-500 bg-peligro-100 px-4 py-3 text-tinta">
         <p className="font-semibold">No reemplaza a un agrónomo</p>
         <p className="text-sm">
           Los resultados son una ayuda para decidir cuándo revisar la chacra con más cuidado. Ante una infección fuerte o dudas sobre
@@ -71,8 +71,8 @@ export default function AcercaDe() {
           {DATOS.map((d) => (
             <li key={d.nombre} className="tarjeta">
               <h3 className="text-lg font-semibold">{d.nombre}</h3>
-              <p className="mt-1 text-tierra-900">{d.uso}</p>
-              <dl className="mt-2 grid gap-1 text-sm text-tierra-700 sm:grid-cols-[6rem_1fr]">
+              <p className="mt-1 text-tinta">{d.uso}</p>
+              <dl className="mt-2 grid gap-1 text-sm text-pizarra sm:grid-cols-[6rem_1fr]">
                 <dt className="font-semibold">Fuente</dt><dd>{d.fuente}</dd>
                 <dt className="font-semibold">Licencia</dt><dd>{d.licencia}</dd>
               </dl>
@@ -83,14 +83,14 @@ export default function AcercaDe() {
 
       <section className="mt-10" aria-labelledby="titulo-limitaciones">
         <h2 id="titulo-limitaciones" className="text-2xl font-semibold">Limitaciones</h2>
-        <ul className="mt-4 list-disc space-y-2 pl-5 text-tierra-900 marker:text-ocre-500">
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-tinta marker:text-alerta-500">
           {LIMITACIONES.map((l) => <li key={l}>{l}</li>)}
         </ul>
       </section>
 
       <section className="mt-10" aria-labelledby="titulo-equipo">
         <h2 id="titulo-equipo" className="text-2xl font-semibold">Equipo</h2>
-        <p className="mt-3 text-tierra-700"><em>Por completar con los nombres del equipo.</em></p>
+        <p className="mt-3 text-pizarra"><em>Por completar con los nombres del equipo.</em></p>
       </section>
 
       <section className="mt-10" aria-labelledby="titulo-versiones">
@@ -98,14 +98,14 @@ export default function AcercaDe() {
         {salud ? (
           <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
             {Object.entries(salud.modulos).map(([m, v]) => (
-              <li key={m} className="rounded-xl bg-lana/70 px-3 py-2">
-                <span className="font-semibold capitalize text-tierra-900">{m}</span>
-                <span className="text-tierra-700">: versión {v.version}, entrenado el {v.fecha?.slice(0, 10)}</span>
+              <li key={m} className="rounded-xl bg-celeste-50 px-3 py-2">
+                <span className="font-semibold capitalize text-tinta">{m}</span>
+                <span className="text-pizarra">: versión {v.version}, entrenado el {v.fecha?.slice(0, 10)}</span>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="mt-3 text-sm text-tierra-700">Se muestran cuando el servidor responde.</p>
+          <p className="mt-3 text-sm text-pizarra">Se muestran cuando el servidor responde.</p>
         )}
       </section>
     </div>

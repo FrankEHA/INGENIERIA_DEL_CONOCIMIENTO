@@ -9,10 +9,10 @@ import { CLASES, porcentaje } from '../textos'
 
 function Metrica({ nombre, valor, nota }) {
   return (
-    <div className="rounded-xl bg-lana/70 px-3 py-2">
-      <dt className="text-xs text-tierra-700">{nombre}</dt>
-      <dd className="text-xl font-semibold text-chacra-900">{valor}</dd>
-      {nota && <dd className="text-xs text-tierra-700">{nota}</dd>}
+    <div className="rounded-xl bg-celeste-50 px-3 py-2">
+      <dt className="text-xs text-pizarra">{nombre}</dt>
+      <dd className="text-xl font-semibold text-tinta">{valor}</dd>
+      {nota && <dd className="text-xs text-pizarra">{nota}</dd>}
     </div>
   )
 }
@@ -26,8 +26,8 @@ function Barras({ probabilidades }) {
             <span>{CLASES[c] || c}</span>
             <span className="font-semibold">{porcentaje(p)}</span>
           </div>
-          <div className="mt-0.5 h-2 rounded-full bg-lana" aria-hidden="true">
-            <div className="h-full rounded-full bg-chacra-500" style={{ width: `${p * 100}%` }} />
+          <div className="mt-0.5 h-2 rounded-full bg-celeste-50" aria-hidden="true">
+            <div className="h-full rounded-full bg-jade" style={{ width: `${p * 100}%` }} />
           </div>
         </li>
       ))}
@@ -54,7 +54,7 @@ function Modulo({ id, titulo, modelo, children, metricas }) {
       <p className="etiqueta">{modelo}</p>
       <h2 id={`${id}-titulo`} className="mt-1 text-2xl font-semibold">{titulo}</h2>
       {metricas}
-      <div className="mt-5 border-t border-lana pt-5">{children}</div>
+      <div className="mt-5 border-t border-borde pt-5">{children}</div>
     </section>
   )
 }
@@ -71,10 +71,10 @@ function ProbarImagen() {
         </button>
       </div>
       <div aria-live="polite">
-        {r.error && <Aviso tono="arcilla">{r.error}</Aviso>}
+        {r.error && <Aviso tono="peligro">{r.error}</Aviso>}
         {r.datos && (
           <div className="space-y-3">
-            <p className="text-lg font-semibold text-chacra-900">{CLASES[r.datos.clase]}</p>
+            <p className="text-lg font-semibold text-tinta">{CLASES[r.datos.clase]}</p>
             <Barras probabilidades={r.datos.probabilidades} />
             {r.datos.gradcam && <img src={r.datos.gradcam} alt={`Mapa Grad-CAM para la clase ${CLASES[r.datos.clase]}`} className="w-full max-w-xs rounded-xl" />}
           </div>
@@ -98,16 +98,16 @@ function ProbarTexto() {
         </button>
       </div>
       <div aria-live="polite">
-        {r.error && <Aviso tono="arcilla">{r.error}</Aviso>}
+        {r.error && <Aviso tono="peligro">{r.error}</Aviso>}
         {r.datos && (
           <div className="space-y-3">
             {r.datos.en_dominio ? (
-              <p className="text-lg font-semibold text-chacra-900">{CLASES[r.datos.clase]}</p>
+              <p className="text-lg font-semibold text-tinta">{CLASES[r.datos.clase]}</p>
             ) : (
               <Aviso titulo="Fuera de tema">{r.datos.motivo_fuera_de_dominio}.</Aviso>
             )}
             <Barras probabilidades={r.datos.probabilidades} />
-            <p className="text-xs text-tierra-700">
+            <p className="text-xs text-pizarra">
               Probabilidad de que trate sobre la papa: {porcentaje(r.datos.prob_papa)}. Términos reconocidos: {r.datos.terminos.join(', ') || 'ninguno'}.
             </p>
           </div>
@@ -130,7 +130,7 @@ function ProbarAudio() {
         </button>
       </div>
       <div aria-live="polite">
-        {r.error && <Aviso tono="arcilla">{r.error}</Aviso>}
+        {r.error && <Aviso tono="peligro">{r.error}</Aviso>}
         {r.datos && (
           <TarjetaTranscripcion audio={r.datos} texto={r.datos.texto}
                                 estadoTexto={!r.datos.texto ? null : r.datos.texto.en_dominio ? (r.datos.texto.es_consulta ? 'consulta' : 'usado') : 'fuera_de_tema'} />
@@ -143,8 +143,8 @@ function ProbarAudio() {
 function ProbarClima() {
   const [r, ejecutar] = useLlamada()
   useEffect(() => { ejecutar(obtenerClima()) }, []) // eslint-disable-line react-hooks/exhaustive-deps
-  if (r.error) return <Aviso tono="arcilla">{r.error}</Aviso>
-  if (!r.datos) return <p role="status" className="text-sm text-tierra-700">Consultando el pronóstico...</p>
+  if (r.error) return <Aviso tono="peligro">{r.error}</Aviso>
+  if (!r.datos) return <p role="status" className="text-sm text-pizarra">Consultando el pronóstico...</p>
   return <GraficoClima clima={r.datos} />
 }
 
@@ -158,16 +158,16 @@ export default function Modulos() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:py-10">
       <h1 className="text-3xl font-semibold sm:text-4xl">Los cuatro módulos</h1>
-      <p className="mt-2 max-w-3xl text-tierra-700">
+      <p className="mt-2 max-w-3xl text-pizarra">
         Cada modelo se entrenó por separado y el sistema los combina con fusión tardía: la foto pesa 70 % y el texto
         30 %; el clima no cambia el diagnóstico, solo el riesgo de propagación. Las métricas se leen del servidor.
       </p>
       <nav aria-label="Módulos" className="mt-5 flex flex-wrap gap-2 text-sm">
         {[['imagen', 'Imagen'], ['serie', 'Clima'], ['texto', 'Texto'], ['audio', 'Audio']].map(([id, n]) => (
-          <a key={id} href={`#${id}`} className="rounded-full border border-borde bg-white px-3 py-1 font-semibold text-chacra-700 hover:bg-chacra-50">{n}</a>
+          <a key={id} href={`#${id}`} className="rounded-full border border-borde bg-white px-3 py-1 font-semibold text-pizarra hover:bg-celeste-50">{n}</a>
         ))}
       </nav>
-      {!m && <p role="status" className="mt-6 text-tierra-700">{estado === 'error' ? 'No se pudieron leer las métricas del servidor.' : 'Cargando las métricas del servidor...'}</p>}
+      {!m && <p role="status" className="mt-6 text-pizarra">{estado === 'error' ? 'No se pudieron leer las métricas del servidor.' : 'Cargando las métricas del servidor...'}</p>}
 
       <div className="mt-8 space-y-8">
         <Modulo id="imagen" titulo="Imagen: diagnóstico por foto" modelo={m?.imagen.modelo || 'EfficientNetB0'}
@@ -179,7 +179,7 @@ export default function Modulos() {
                 <Metrica nombre="AUC macro" valor={m.imagen.test.auc_macro.toFixed(3)} />
                 <Metrica nombre="Exactitud en Cajamarca" valor={porcentaje(m.imagen.externo_cajamarca.accuracy)} nota={`${m.imagen.externo_cajamarca.n} fotos externas`} />
               </dl>
-              <p className="mt-3 text-sm text-tierra-700">Datos: {m.imagen.dataset}. La caída en fotos de Cajamarca muestra que el modelo aún debe adaptarse a fotos de campo peruanas.</p>
+              <p className="mt-3 text-sm text-pizarra">Datos: {m.imagen.dataset}. La caída en fotos de Cajamarca muestra que el modelo aún debe adaptarse a fotos de campo peruanas.</p>
             </>
           )}>
           <ProbarImagen />
@@ -194,7 +194,7 @@ export default function Modulos() {
                 <Metrica nombre="Humedad" valor={`± ${m.serie.test.RH2M.MAE.toFixed(1)} %`} nota="error medio absoluto" />
                 <Metrica nombre="Riesgo: detección" valor={porcentaje(m.serie.riesgo['Recall favorable o más'])} nota="días de riesgo detectados" />
               </dl>
-              <p className="mt-3 text-sm text-tierra-700">Datos: {m.serie.dataset}. El modelo de riesgo prefiere avisar de más (falsas alarmas: {porcentaje(m.serie.riesgo['Falsas alarmas'])}) a dejar pasar un día de riesgo.</p>
+              <p className="mt-3 text-sm text-pizarra">Datos: {m.serie.dataset}. El modelo de riesgo prefiere avisar de más (falsas alarmas: {porcentaje(m.serie.riesgo['Falsas alarmas'])}) a dejar pasar un día de riesgo.</p>
             </>
           )}>
           <ProbarClima />
@@ -209,7 +209,7 @@ export default function Modulos() {
                 <Metrica nombre="Frases coloquiales" valor={porcentaje(m.texto.test['Coloquial accuracy'])} nota="exactitud" />
                 <Metrica nombre="Umbral de papa" valor={m.texto.umbral_papa} nota={`y ${m.texto.min_terminos} términos como mínimo`} />
               </dl>
-              <p className="mt-3 text-sm text-tierra-700">Datos: {m.texto.dataset}.</p>
+              <p className="mt-3 text-sm text-pizarra">Datos: {m.texto.dataset}.</p>
             </>
           )}>
           <ProbarTexto />
@@ -229,7 +229,7 @@ export default function Modulos() {
                   </>
                 )}
               </dl>
-              <p className="mt-3 text-sm text-tierra-700">Datos: {m.audio.dataset}.</p>
+              <p className="mt-3 text-sm text-pizarra">Datos: {m.audio.dataset}.</p>
             </>
           )}>
           <ProbarAudio />

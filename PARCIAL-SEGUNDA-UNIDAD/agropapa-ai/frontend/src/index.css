@@ -1,58 +1,84 @@
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/outfit';
 @import 'tailwindcss';
 
-/* Paleta inspirada en el campo andino: verdes de chacra, tierra y ocre sobre un fondo de lana cruda.
-   Los tonos para texto cumplen contraste AA (4.5:1 o más) sobre el fondo crema. */
+/* Paleta: noche #071B2B, bosque #1F6F5F, jade #2FA084, menta #6FCF97, turquesa #167D8D,
+   celeste #B9E4E8 y niebla #EEEEEE, con los grises de texto tinta #222831 y pizarra #393E46.
+   Contraste medido (WCAG):
+   - bosque sobre blanco 6.0:1 y sobre niebla 5.2:1: botones y enlaces.
+   - turquesa sobre blanco 4.8:1 (texto solo sobre tarjetas blancas); sobre niebla 4.2:1.
+   - jade sobre blanco 3.2:1: solo detalles; sobre noche 5.4:1.
+   - menta 9.2:1, celeste 12.8:1 y niebla 15.1:1 sobre noche: textos en zonas oscuras.
+   - tinta 12.8:1 y pizarra 9.3:1 sobre niebla.
+   Los estados (bien, alerta, peligro) siempre van con su texto; sus tonos 700 superan 4.5:1. */
 @theme {
-  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-titulo: 'Outfit Variable', 'Manrope Variable', system-ui, sans-serif;
 
-  --color-crema: #faf7f0;
-  --color-lana: #f2ece0;
-  --color-borde: #ddd3c2;
+  --color-noche: #071b2b;
+  --color-noche-800: #0d2a40;
+  --color-bosque: #1f6f5f;
+  --color-bosque-800: #145c4e;
+  --color-jade: #2fa084;
+  --color-menta: #6fcf97;
+  --color-turquesa: #167d8d;
+  --color-celeste: #b9e4e8;
+  --color-celeste-50: #eaf6f7;
+  --color-niebla: #eeeeee;
+  --color-tinta: #222831;
+  --color-pizarra: #393e46;
+  --color-borde: #d6dfe0;
 
-  --color-chacra-50: #eef4ea;
-  --color-chacra-100: #dbe8d3;
-  --color-chacra-300: #9dbf8e;
-  --color-chacra-500: #4f8a5b;
-  --color-chacra-700: #2f5d3a;
-  --color-chacra-900: #1d3a25;
+  --color-bien-100: #e3f5ea;
+  --color-bien-300: #6fcf97;
+  --color-bien-500: #2fa084;
+  --color-bien-700: #1f6f5f;
 
-  --color-tierra-100: #efe3d6;
-  --color-tierra-500: #8a6240;
-  --color-tierra-700: #5e412a;
-  --color-tierra-900: #2e2219;
+  --color-alerta-100: #fbeed2;
+  --color-alerta-300: #e5bd66;
+  --color-alerta-500: #c48a1f;
+  --color-alerta-700: #7f5613;
 
-  --color-ocre-100: #f8ecd0;
-  --color-ocre-300: #e8c46a;
-  --color-ocre-500: #c8922e;
-  --color-ocre-700: #8a5a12;
-
-  --color-arcilla-100: #f6dfd7;
-  --color-arcilla-500: #b4513a;
-  --color-arcilla-700: #8c3322;
+  --color-peligro-100: #f8e0da;
+  --color-peligro-300: #e39a87;
+  --color-peligro-500: #b4472f;
+  --color-peligro-700: #8a3121;
 }
 
 @layer base {
   html {
-    background-color: var(--color-crema);
-    color: var(--color-tierra-900);
+    background-color: var(--color-niebla);
+    color: var(--color-tinta);
     -webkit-text-size-adjust: 100%;
   }
   body {
     font-family: var(--font-sans);
-    line-height: 1.6;
+    line-height: 1.65;
   }
   h1, h2, h3 {
-    font-family: var(--font-serif);
-    line-height: 1.2;
-    color: var(--color-chacra-900);
+    font-family: var(--font-titulo);
+    line-height: 1.12;
+    letter-spacing: -0.005em;
+    color: var(--color-noche);
+  }
+  h1 {
+    font-weight: 700;
+    letter-spacing: -0.012em;
+  }
+  h2, h3 {
+    font-weight: 600;
+  }
+  ::selection {
+    background-color: var(--color-celeste);
+    color: var(--color-noche);
   }
   :focus-visible {
-    outline: 3px solid var(--color-ocre-500);
+    outline: 3px solid var(--color-turquesa);
     outline-offset: 2px;
     border-radius: 4px;
+  }
+  .oscuro :focus-visible {
+    outline-color: var(--color-menta);
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -66,45 +92,63 @@
   .tarjeta {
     background-color: #fff;
     border: 1px solid var(--color-borde);
-    border-radius: 1rem;
-    padding: 1.25rem;
-    box-shadow: 0 1px 2px rgb(46 34 25 / 0.06);
+    border-radius: 1.25rem;
+    padding: 1.35rem;
+    box-shadow: 0 1px 2px rgb(7 27 43 / 0.05), 0 10px 28px -14px rgb(7 27 43 / 0.18);
   }
   .boton {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: 0.75rem;
-    padding: 0.7rem 1.25rem;
-    font-weight: 600;
-    transition: background-color 150ms, color 150ms, border-color 150ms;
+    border-radius: 999px;
+    padding: 0.7rem 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    transition: background-color 150ms, color 150ms, border-color 150ms, transform 150ms;
     min-height: 44px;
   }
+  .boton:active:not(:disabled) {
+    transform: translateY(1px);
+  }
   .boton-primario {
-    background-color: var(--color-chacra-700);
+    background-color: var(--color-bosque);
     color: #fff;
   }
   .boton-primario:hover:not(:disabled) {
-    background-color: var(--color-chacra-900);
+    background-color: var(--color-bosque-800);
   }
   .boton-secundario {
     background-color: #fff;
-    color: var(--color-chacra-700);
-    border: 1.5px solid var(--color-chacra-700);
+    color: var(--color-bosque);
+    border: 1.5px solid var(--color-bosque);
   }
   .boton-secundario:hover:not(:disabled) {
-    background-color: var(--color-chacra-50);
+    background-color: var(--color-celeste-50);
+  }
+  .boton-claro {
+    background-color: var(--color-menta);
+    color: var(--color-noche);
+  }
+  .boton-claro:hover:not(:disabled) {
+    background-color: var(--color-celeste);
+  }
+  .boton-contorno-claro {
+    color: var(--color-niebla);
+    border: 1.5px solid var(--color-celeste);
+  }
+  .boton-contorno-claro:hover:not(:disabled) {
+    background-color: rgb(185 228 232 / 0.12);
   }
   .boton:disabled {
-    opacity: 0.55;
+    opacity: 0.5;
     cursor: not-allowed;
   }
   .etiqueta {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-tierra-500);
+    color: var(--color-bosque);
   }
 }

@@ -69,7 +69,7 @@ export default function GrabadorAudio({ audio, onCambio }) {
   }
 
   if (!soportado) {
-    return <p className="text-sm text-tierra-700">Este navegador no permite grabar audio. Puedes escribir lo que ves.</p>
+    return <p className="text-sm text-pizarra">Este navegador no permite grabar audio. Puedes escribir lo que ves.</p>
   }
 
   const restante = Math.max(0, LIMITE_S - segundos)
@@ -77,18 +77,18 @@ export default function GrabadorAudio({ audio, onCambio }) {
     <div>
       <div className="flex flex-wrap items-center gap-3">
         {estado === 'grabando' ? (
-          <button type="button" onClick={() => detener()} className="boton bg-arcilla-700 text-white hover:bg-arcilla-500">
+          <button type="button" onClick={() => detener()} className="boton bg-peligro-700 text-white hover:bg-peligro-500">
             <span className="inline-block h-3 w-3 rounded-sm bg-white" aria-hidden="true" />
             Detener grabación
           </button>
         ) : (
           <button type="button" onClick={grabar} disabled={estado === 'pidiendo'} className="boton boton-secundario">
-            <span className="inline-block h-3 w-3 rounded-full bg-arcilla-500" aria-hidden="true" />
+            <span className="inline-block h-3 w-3 rounded-full bg-peligro-500" aria-hidden="true" />
             {audio ? 'Grabar de nuevo' : 'Grabar nota de voz'}
           </button>
         )}
         {audio && estado !== 'grabando' && (
-          <button type="button" onClick={() => onCambio(null)} className="text-sm font-semibold text-arcilla-700 underline underline-offset-4">
+          <button type="button" onClick={() => onCambio(null)} className="text-sm font-semibold text-peligro-700 underline underline-offset-4">
             Borrar grabación
           </button>
         )}
@@ -97,14 +97,14 @@ export default function GrabadorAudio({ audio, onCambio }) {
       {estado === 'grabando' && (
         <div className="mt-3" role="timer" aria-live="off">
           <div className="flex justify-between text-sm">
-            <span className="flex items-center gap-2 font-semibold text-arcilla-700">
-              <span className="inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-arcilla-500" aria-hidden="true" />
+            <span className="flex items-center gap-2 font-semibold text-peligro-700">
+              <span className="inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-peligro-500" aria-hidden="true" />
               Grabando {formato(segundos)}
             </span>
-            <span className="text-tierra-700">quedan {formato(restante)}</span>
+            <span className="text-pizarra">quedan {formato(restante)}</span>
           </div>
-          <div className="mt-1 h-2 overflow-hidden rounded-full bg-lana" aria-hidden="true">
-            <div className="h-full rounded-full bg-arcilla-500" style={{ width: `${(segundos / LIMITE_S) * 100}%` }} />
+          <div className="mt-1 h-2 overflow-hidden rounded-full bg-celeste-50" aria-hidden="true">
+            <div className="h-full rounded-full bg-peligro-500" style={{ width: `${(segundos / LIMITE_S) * 100}%` }} />
           </div>
           <p className="sr-only" aria-live="polite">Grabando. Límite de 2 minutos.</p>
         </div>
@@ -115,8 +115,8 @@ export default function GrabadorAudio({ audio, onCambio }) {
           <audio controls src={url} className="w-full max-w-md" aria-label="Escuchar la grabación" />
         </div>
       )}
-      <p className="mt-2 text-xs text-tierra-700">Cuenta qué ves en las hojas y desde cuándo. Máximo 2 minutos.</p>
-      {error && <p role="alert" className="mt-2 text-sm font-semibold text-arcilla-700">{error}</p>}
+      <p className="mt-2 text-xs text-pizarra">Cuenta qué ves en las hojas y desde cuándo. Máximo 2 minutos.</p>
+      {error && <p role="alert" className="mt-2 text-sm font-semibold text-peligro-700">{error}</p>}
     </div>
   )
 }

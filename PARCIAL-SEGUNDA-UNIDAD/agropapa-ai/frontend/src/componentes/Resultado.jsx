@@ -12,10 +12,10 @@ function Tarjeta({ titulo, children, className = '' }) {
   )
 }
 
-export function Aviso({ tono = 'ocre', titulo, children }) {
+export function Aviso({ tono = 'alerta', titulo, children }) {
   const estilos = {
-    ocre: 'border-ocre-500 bg-ocre-100 text-tierra-900',
-    arcilla: 'border-arcilla-500 bg-arcilla-100 text-tierra-900',
+    alerta: 'border-alerta-500 bg-alerta-100 text-tinta',
+    peligro: 'border-peligro-500 bg-peligro-100 text-tinta',
   }
   return (
     <div role="note" className={`rounded-xl border-l-4 px-4 py-3 text-sm ${estilos[tono]}`}>
@@ -32,23 +32,23 @@ export function TarjetaDiagnostico({ r }) {
   const riesgo = RIESGO_PROPAGACION[r.riesgo_propagacion] || RIESGO_PROPAGACION.media
   const clima = NIVELES_CLIMA[r.riesgo_clima]
   return (
-    <section className="tarjeta border-t-4 border-t-chacra-700" aria-labelledby="titulo-diagnostico">
+    <section className="tarjeta border-t-4 border-t-bosque" aria-labelledby="titulo-diagnostico">
       <p className="etiqueta">Diagnóstico</p>
       <h2 id="titulo-diagnostico" className="mt-1 text-3xl font-semibold">{CLASES[r.diagnostico]}</h2>
-      <p className="mt-3 text-base text-tierra-900">{r.mensaje}</p>
+      <p className="mt-3 text-base text-tinta">{r.mensaje}</p>
 
       <div className="mt-5">
         <div className="flex items-baseline justify-between text-sm">
-          <span className="font-semibold text-tierra-900">
+          <span className="font-semibold text-tinta">
             Confianza: <span className={conf.texto}>{conf.nombre}</span>
           </span>
-          <span className="text-tierra-700">Probabilidad combinada {porcentaje(p)}</span>
+          <span className="text-pizarra">Probabilidad combinada {porcentaje(p)}</span>
         </div>
-        <div className="mt-1.5 h-3 overflow-hidden rounded-full bg-lana" role="meter" aria-valuemin={0} aria-valuemax={100}
+        <div className="mt-1.5 h-3 overflow-hidden rounded-full bg-celeste-50" role="meter" aria-valuemin={0} aria-valuemax={100}
              aria-valuenow={Math.round(p * 100)} aria-label={`Probabilidad del diagnóstico: ${porcentaje(p)}, confianza ${conf.nombre}`}>
           <div className={`h-full rounded-full ${conf.color}`} style={{ width: `${p * 100}%` }} />
         </div>
-        <p className="mt-1 text-xs text-tierra-700">{conf.descripcion}</p>
+        <p className="mt-1 text-xs text-pizarra">{conf.descripcion}</p>
       </div>
 
       <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
@@ -56,15 +56,15 @@ export function TarjetaDiagnostico({ r }) {
           <dt className="text-xs font-semibold uppercase tracking-wide">Riesgo de propagación</dt>
           <dd className="text-lg font-semibold">{riesgo.nombre}</dd>
         </div>
-        <div className="rounded-xl border border-borde bg-lana/60 px-3 py-2 text-tierra-900">
-          <dt className="text-xs font-semibold uppercase tracking-wide text-tierra-700">Clima de los próximos 4 días</dt>
+        <div className="rounded-xl border border-borde bg-celeste-50 px-3 py-2 text-tinta">
+          <dt className="text-xs font-semibold uppercase tracking-wide text-pizarra">Clima de los próximos 4 días</dt>
           <dd className="text-lg font-semibold">{clima ? clima.nombre : 'Sin datos'} para la rancha</dd>
         </div>
       </dl>
 
       <details className="mt-4 text-sm">
-        <summary className="cursor-pointer font-semibold text-chacra-700">Cómo se calculó</summary>
-        <ul className="mt-2 space-y-1 text-tierra-700">
+        <summary className="cursor-pointer font-semibold text-pizarra">Cómo se calculó</summary>
+        <ul className="mt-2 space-y-1 text-pizarra">
           {Object.entries(r.probabilidades).map(([c, v]) => (
             <li key={c}>{CLASES[c]}: {porcentaje(v)}</li>
           ))}
@@ -83,19 +83,19 @@ export function TarjetaImagenes({ foto, imagen }) {
       <div className="grid grid-cols-2 gap-3">
         <figure>
           {original && <img src={original} alt="Foto original de la hoja" className="aspect-square w-full rounded-xl object-cover" />}
-          <figcaption className="mt-1.5 text-xs text-tierra-700">Foto original</figcaption>
+          <figcaption className="mt-1.5 text-xs text-pizarra">Foto original</figcaption>
         </figure>
         <figure>
           {imagen.gradcam ? (
             <img src={imagen.gradcam} alt={`Mapa Grad-CAM: zonas de la hoja que más influyeron en la clase ${CLASES[imagen.clase]}`}
                  className="aspect-square w-full rounded-xl object-cover" />
           ) : (
-            <div className="flex aspect-square items-center justify-center rounded-xl bg-lana text-sm text-tierra-700">Sin mapa</div>
+            <div className="flex aspect-square items-center justify-center rounded-xl bg-celeste-50 text-sm text-pizarra">Sin mapa</div>
           )}
-          <figcaption className="mt-1.5 text-xs text-tierra-700">Grad-CAM: en rojo, lo que más pesó</figcaption>
+          <figcaption className="mt-1.5 text-xs text-pizarra">Grad-CAM: en rojo, lo que más pesó</figcaption>
         </figure>
       </div>
-      <p className="mt-3 text-sm text-tierra-900">
+      <p className="mt-3 text-sm text-tinta">
         Solo la foto: <strong>{CLASES[imagen.clase]}</strong> ({porcentaje(imagen.probabilidad)}).
         {!imagen.confiable && ' La foto no es concluyente; prueba con otra más cercana.'}
       </p>
@@ -111,11 +111,11 @@ export function TarjetaTranscripcion({ audio, texto, estadoTexto }) {
     <Tarjeta titulo={audio ? 'Lo que dijiste' : 'Lo que escribiste'}>
       {audio ? (
         <>
-          <blockquote className="border-l-4 border-chacra-300 pl-3 text-tierra-900">
+          <blockquote className="border-l-4 border-jade pl-3 text-tinta">
             {partes.map((p, k) =>
               p.cambiado ? (
                 <span key={k}>
-                  <mark className="rounded bg-ocre-100 px-0.5 font-semibold text-ocre-700" title={p.original ? `Whisper escribió: ${p.original}` : 'Agregado'}>
+                  <mark className="rounded bg-alerta-100 px-0.5 font-semibold text-alerta-700" title={p.original ? `Whisper escribió: ${p.original}` : 'Agregado'}>
                     {p.texto}
                   </mark>
                   {p.original && <span className="sr-only"> (corregido; Whisper escribió {p.original})</span>}{' '}
@@ -125,18 +125,18 @@ export function TarjetaTranscripcion({ audio, texto, estadoTexto }) {
               ),
             )}
           </blockquote>
-          <p className="mt-2 text-xs text-tierra-700">
+          <p className="mt-2 text-xs text-pizarra">
             {hayCorrecciones
-              ? 'En ocre, las palabras que corrigió el diccionario de términos agrícolas (pasa el cursor para ver lo que entendió Whisper).'
+              ? 'Resaltadas, las palabras que corrigió el diccionario de términos agrícolas (pasa el cursor para ver lo que entendió Whisper).'
               : 'El diccionario de términos agrícolas no hizo correcciones.'}{' '}
             Transcrito con {audio.modelo_whisper.split('/').pop()} en {audio.duracion_s} s de audio.
           </p>
         </>
       ) : (
-        <blockquote className="border-l-4 border-chacra-300 pl-3 text-tierra-900">{texto?.texto}</blockquote>
+        <blockquote className="border-l-4 border-jade pl-3 text-tinta">{texto?.texto}</blockquote>
       )}
       {texto && (
-        <p className="mt-3 text-sm text-tierra-900">
+        <p className="mt-3 text-sm text-tinta">
           {estadoTexto === 'usado' && <>Interpretado como <strong>{CLASES[texto.clase]}</strong> ({porcentaje(texto.probabilidad)}).</>}
           {estadoTexto === 'consulta' && <>Interpretado como una <strong>consulta de manejo</strong>, no como síntomas.</>}
           {estadoTexto === 'fuera_de_tema' && <>No se usó en el diagnóstico: {texto.motivo_fuera_de_dominio}.</>}
@@ -150,17 +150,17 @@ export function TarjetaTranscripcion({ audio, texto, estadoTexto }) {
 export function TarjetaRecomendacion({ rec, fuente }) {
   return (
     <Tarjeta titulo="Qué hacer">
-      <p className="font-semibold text-chacra-900">{rec.titulo}</p>
-      <p className="mt-1 text-tierra-900">{rec.texto}</p>
+      <p className="font-semibold text-tinta">{rec.titulo}</p>
+      <p className="mt-1 text-tinta">{rec.texto}</p>
       <ol className="mt-3 space-y-2">
         {rec.acciones.map((a, k) => (
           <li key={k} className="flex gap-3">
-            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-chacra-100 text-xs font-semibold text-chacra-900" aria-hidden="true">{k + 1}</span>
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-celeste-50 text-xs font-semibold text-tinta" aria-hidden="true">{k + 1}</span>
             <span>{a}</span>
           </li>
         ))}
       </ol>
-      <p className="mt-4 border-t border-lana pt-3 text-xs text-tierra-700">
+      <p className="mt-4 border-t border-borde pt-3 text-xs text-pizarra">
         <span className="font-semibold">Fuente:</span> {fuente}
         {!rec.verificado && ' Texto en revisión contra las publicaciones del INIA y SENASA.'}
       </p>
@@ -172,10 +172,10 @@ export function TarjetaRecomendacion({ rec, fuente }) {
 export default function Resultado({ r, foto }) {
   const { imagen, texto, audio, clima } = r.detalle
   const avisos = []
-  if (r.confianza === 'baja') avisos.push({ tono: 'arcilla', titulo: 'Confianza baja', texto: 'La foto y la descripción no coinciden. Toma otra foto más cercana de la hoja afectada, con buena luz, y vuelve a intentarlo.' })
-  if (audio?.aviso) avisos.push({ tono: 'ocre', titulo: 'Aviso sobre el audio', texto: audio.aviso })
-  if (r.estado_texto === 'fuera_de_tema') avisos.push({ tono: 'ocre', titulo: 'Texto fuera de tema', texto: 'Tu descripción no parece tratar sobre la papa y no se usó en el diagnóstico.' })
-  if (!clima) avisos.push({ tono: 'ocre', titulo: 'Sin pronóstico del clima', texto: 'No se pudo consultar el clima; el riesgo de propagación se estimó sin él.' })
+  if (r.confianza === 'baja') avisos.push({ tono: 'peligro', titulo: 'Confianza baja', texto: 'La foto y la descripción no coinciden. Toma otra foto más cercana de la hoja afectada, con buena luz, y vuelve a intentarlo.' })
+  if (audio?.aviso) avisos.push({ tono: 'alerta', titulo: 'Aviso sobre el audio', texto: audio.aviso })
+  if (r.estado_texto === 'fuera_de_tema') avisos.push({ tono: 'alerta', titulo: 'Texto fuera de tema', texto: 'Tu descripción no parece tratar sobre la papa y no se usó en el diagnóstico.' })
+  if (!clima) avisos.push({ tono: 'alerta', titulo: 'Sin pronóstico del clima', texto: 'No se pudo consultar el clima; el riesgo de propagación se estimó sin él.' })
 
   return (
     <div className="space-y-5">
@@ -195,7 +195,7 @@ export default function Resultado({ r, foto }) {
         </Tarjeta>
       )}
       {(audio || texto) && <TarjetaRecomendacion rec={r.recomendacion} fuente={r.fuente} />}
-      <p className="text-xs text-tierra-700">
+      <p className="text-xs text-pizarra">
         Tiempo de respuesta del servidor: {(r.tiempos_ms.total / 1000).toFixed(1)} s. Esta herramienta es un apoyo y no reemplaza la visita de un agrónomo.
       </p>
     </div>

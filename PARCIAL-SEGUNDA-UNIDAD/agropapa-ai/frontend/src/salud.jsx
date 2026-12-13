@@ -68,7 +68,7 @@ export function AvisoServidor() {
   if (estado === 'listo' || estado === 'cargando') return null
   if (estado === 'error') {
     return (
-      <div role="alert" className="border-b border-arcilla-500 bg-arcilla-100 text-arcilla-700">
+      <div role="alert" className="border-b border-peligro-500 bg-peligro-100 text-peligro-700">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm">
           <p>
             <strong>No se pudo conectar con el servidor.</strong> Puede estar en mantenimiento o sin conexión.
@@ -81,12 +81,12 @@ export function AvisoServidor() {
     )
   }
   return (
-    <div role="status" aria-live="polite" className="border-b border-ocre-300 bg-ocre-100 text-tierra-900">
+    <div role="status" aria-live="polite" className="border-b border-alerta-300 bg-alerta-100 text-tinta">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 text-sm">
-        <span className="inline-block h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-ocre-700 border-t-transparent" aria-hidden="true" />
+        <span className="inline-block h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-alerta-700 border-t-transparent" aria-hidden="true" />
         <p>
           <strong>Despertando el servidor, puede tardar hasta un minuto.</strong>{' '}
-          <span className="text-tierra-700">Intento {intentos}.</span>
+          <span className="text-pizarra">Intento {intentos}.</span>
         </p>
       </div>
     </div>
