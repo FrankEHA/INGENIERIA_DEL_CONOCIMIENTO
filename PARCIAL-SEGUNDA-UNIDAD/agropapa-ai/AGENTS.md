@@ -116,7 +116,7 @@ En la cuenta del equipo el SDK Docker es de pago, así que el Space usa el **SDK
 
 ## Frontend (React, Vercel)
 
-- Vite + React + Tailwind + Recharts. La URL del backend va en `VITE_API_URL`.
+- Vite + React + Tailwind + Recharts. La URL del backend va en `VITE_API_URL` (plantilla en `frontend/.env.example`). `npm run capturas` prueba la página contra el Space y guarda capturas en `frontend/capturas/`.
 - Páginas: **Inicio** (el problema de la rancha en el Valle del Mantaro y un botón para diagnosticar), **Diagnóstico** (foto por arrastre, grabación con el micrófono mediante MediaRecorder o texto escrito; resultados en tarjetas: diagnóstico y confianza, Grad-CAM junto a la foto, transcripción con las correcciones resaltadas, gráfico de 4 días con el nivel de riesgo, recomendación con su fuente), **Módulos** (cada modelo por separado, con sus métricas) y **Acerca de** (datasets con fuente y licencia, equipo, limitaciones y el aviso de que no reemplaza a un agrónomo).
 - Al cargar, llama a `/salud`. Si tarda, muestra "Despertando el servidor, puede tardar hasta un minuto".
 - Diseño limpio, sobrio y responsive (se probará en celular). Paleta inspirada en el campo andino, sin emojis.

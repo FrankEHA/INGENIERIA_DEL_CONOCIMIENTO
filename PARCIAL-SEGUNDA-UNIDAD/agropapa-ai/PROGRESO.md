@@ -9,7 +9,7 @@
 | 1 | Backend: rutas de los `predecir_*`, `servicios.py` y endpoints de cada módulo | **Hecha** |
 | 2 | `fusion.py`, `recomendaciones.json`, pruebas y `POST /diagnostico` | **Hecha** |
 | 3 | Gradio en `/gradio` y despliegue en el Space | **Hecha**: https://walkerrd-agropapa-ai.hf.space (SDK Gradio con ZeroGPU) |
-| 4 | Frontend en React | Pendiente |
+| 4 | Frontend en React | **Hecha** (en local contra el Space; falta publicarlo en Vercel) |
 | 5 | CI/CD y README final | Pendiente |
 
 ### Fase 1
@@ -51,6 +51,17 @@
 - **Commit de respaldo del Space** (la última versión que funcionaba antes de `tensorflow-cpu`, con audio en CPU): `5a2721e6f3a424d324652c08dfeff31605787478`. En GitHub: `95a8585`.
 - `Dockerfile` y `.dockerignore` siguen en GitHub como alternativa con CPU, pero no se suben al Space.
 
+### Audio en CPU por defecto (13 de diciembre, noche)
+
+- `WHISPER_EN_GPU` (por defecto "0"): Whisper se ejecuta en CPU (unos 560 ms en el Space); solo con "1" se intenta la función `@spaces.GPU`, que sigue definida porque ZeroGPU la exige. Space `d1249f8`.
+- Variable `ORIGENES_PERMITIDOS` definida en el Space (`http://localhost:5173`); hay que agregar el dominio de Vercel.
+
+### Fase 4: frontend (`frontend/`)
+
+- Vite 8, React 19, Tailwind 4, Recharts 3 y React Router 7. `VITE_API_URL` en `.env.example`; el `.env` real está en `.gitignore`.
+- Páginas: Inicio (el problema y el riesgo de rancha de la semana en vivo), Diagnóstico (foto por arrastre, elección o cámara; grabación con MediaRecorder hasta 2 minutos; texto; resultado en tarjetas), Módulos (métricas de `/salud` y una prueba de cada modelo) y Acerca de.
+- Probado contra el Space: diagnóstico solo con foto, con foto y audio grabado, con foto y texto, y con confianza baja. También el aviso de servidor dormido, el teclado y el ancho de celular. Capturas en `frontend/capturas/` (`npm run capturas`).
+
 ## Decisiones del 13 de diciembre
 
 1. Umbrales del texto: `umbral_papa` = 0.7 y `min_terminos` = 2.
@@ -71,16 +82,19 @@
 
 ## Pendiente
 
-- **Prueba en Docker:** build, tamaño de la imagen, tiempo de arranque dentro del contenedor y webm. Necesita Docker Desktop (WSL2 y permisos de administrador) o un build en GitHub Actions.
+- **Publicar el frontend en Vercel** y agregar su dominio a `ORIGENES_PERMITIDOS` del Space.
+- **Métrica de audio en `/salud`:** `servicios.metricas()` elige la fila de la tabla voz-a-clase de "Embeddings + LR" (el `metadata.json` de audio guarda ese modelo); debe usar el modelo de texto desplegado (TF-IDF + LR, F1 0.686 con correcciones). Es un cambio de una línea, pero requiere subir el Space.
 - **"El café tiene polvo anaranjado"** queda fuera de dominio solo porque su probabilidad (0.70) no supera el umbral 0.7. Está en el límite.
 - **El modelo de texto confunde rancha con tizón temprano:** acierta 8 de 13 frases de papa.
 - **Verificar `recomendaciones.json`** contra el INIA y SENASA, y cambiar `verificado` a `true`.
-- **Completar el equipo** en la pestaña "Acerca de" (`interfaz.py`).
-- **`tests/test_contratos.py`** y CI/CD (fase 5). GitHub Actions solo lee `.github/workflows/` en la raíz del repositorio de GitHub.
+- **Completar el equipo** en "Acerca de" (`frontend/src/paginas/AcercaDe.jsx` y `backend/interfaz.py`).
+- **Docker:** el `Dockerfile` (alternativa con CPU) nunca se construyó, porque Docker no está instalado en esta máquina.
+- **Fase 5:** `tests/test_contratos.py` y CI/CD. GitHub Actions solo lee `.github/workflows/` en la raíz del repositorio de GitHub.
 
 ## Siguiente paso exacto
 
-Empezar la **fase 4**: frontend en React (Vite, Tailwind y Recharts) con `VITE_API_URL=https://walkerrd-agropapa-ai.hf.space`, y agregar el dominio de Vercel a `ORIGENES_PERMITIDOS` (variable del Space).
+1. Publicar `frontend/` en Vercel (directorio raíz `frontend`, variable `VITE_API_URL`) y agregar su dominio a `ORIGENES_PERMITIDOS` en el Space.
+2. **Fase 5:** pruebas de contrato, CI con GitHub Actions y README final.
 
 ## Cómo correr el backend en local
 

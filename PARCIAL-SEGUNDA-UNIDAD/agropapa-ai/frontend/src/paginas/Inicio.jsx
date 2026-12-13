@@ -1,0 +1,110 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
+import { obtenerClima } from '../api'
+import { NIVELES_CLIMA, fechaCorta } from '../textos'
+
+const PASOS = [
+  { titulo: 'Una foto de la hoja', texto: 'Un modelo de visión (EfficientNetB0) reconoce si la hoja está sana o tiene tizón tardío o temprano, y muestra en qué zonas se fijó.' },
+  { titulo: 'Tu voz o tu texto', texto: 'Cuenta lo que ves. Whisper transcribe la nota de voz, corrige términos agrícolas y un clasificador interpreta la descripción.' },
+  { titulo: 'El clima que viene', texto: 'Con datos de NASA POWER de Huayao, una red GRU pronostica cuatro días y estima si el clima favorece la rancha.' },
+]
+
+function RiesgoSemana() {
+  const [clima, setClima] = useState(null)
+  const [error, setError] = useState(false)
+  useEffect(() => {
+    obtenerClima().then(setClima).catch(() => setError(true))
+  }, [])
+  if (error) return null
+  return (
+    <section aria-labelledby="titulo-riesgo" className="tarjeta">
+      <h2 id="titulo-riesgo" className="text-xl font-semibold">Riesgo de rancha en los próximos días</h2>
+      <p className="mt-1 text-sm text-tierra-700">Estación de Huayao (Valle del Mantaro), según el pronóstico del modelo.</p>
+      {clima ? (
+        <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
+          {clima.pronostico.map((d) => {
+            const n = NIVELES_CLIMA[d.nivel] || NIVELES_CLIMA.poco_favorable
+            return (
+              <li key={d.fecha} className={`rounded-xl border-l-4 ${n.borde} ${n.fondo} px-3 py-2`}>
+                <p className="text-xs capitalize text-tierra-700">{fechaCorta(d.fecha)}</p>
+                <p className={`font-semibold ${n.texto}`}>{n.nombre}</p>
+                <p className="whitespace-nowrap text-xs text-tierra-700">{d.t_min} a {d.t_max} °C</p>
+                <p className="whitespace-nowrap text-xs text-tierra-700">Humedad {Math.round(d.humedad)} %</p>
+              </li>
+            )
+          })}
+        </ul>
+      ) : (
+        <p className="mt-4 text-sm text-tierra-700" role="status">Consultando el pronóstico...</p>
+      )}
+    </section>
+  )
+}
+
+export default function Inicio() {
+  useEffect(() => {
+    document.title = 'AgroPapa AI | Monitoreo de la rancha de la papa'
+  }, [])
+  return (
+    <>
+      <section className="border-b border-borde bg-gradient-to-b from-chacra-50 to-crema">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+          <div>
+            <p className="etiqueta">Valle del Mantaro, Junín</p>
+            <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">Detecta la rancha a tiempo en tu chacra de papa</h1>
+            <p className="mt-5 max-w-xl text-lg text-tierra-700">
+              Toma una foto de la hoja, cuéntanos lo que ves y AgroPapa AI combina tu observación con el pronóstico del clima
+              para decirte qué tiene tu cultivo y qué hacer.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/diagnostico" className="boton boton-primario text-lg">Diagnosticar una hoja</Link>
+              <Link to="/modulos" className="boton boton-secundario">Ver cómo funciona</Link>
+            </div>
+          </div>
+          <RiesgoSemana />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-12" aria-labelledby="titulo-problema">
+        <div className="grid gap-10 lg:grid-cols-2">
+          <div>
+            <h2 id="titulo-problema" className="text-2xl font-semibold sm:text-3xl">El problema</h2>
+            <div className="mt-4 space-y-4 text-tierra-900">
+              <p>
+                La <strong>rancha</strong> o tizón tardío, causada por <em>Phytophthora infestans</em>, es la enfermedad más
+                temida de la papa en los Andes. Con lluvias, neblinas y humedad alta puede secar el follaje de una chacra en pocos
+                días.
+              </p>
+              <p>
+                En el Valle del Mantaro, la campaña grande coincide con la temporada de lluvias. Detectarla temprano y saber si
+                el clima de los próximos días la favorece ayuda a actuar a tiempo y a no aplicar productos de más.
+              </p>
+              <p className="text-tierra-700">
+                El <strong>tizón temprano</strong> (<em>Alternaria solani</em>) es otra enfermedad frecuente: empieza en las
+                hojas de abajo con manchas cafés de anillos concéntricos y avanza más lento.
+              </p>
+            </div>
+          </div>
+          <div>
+            <h2 className="text-2xl font-semibold sm:text-3xl">Cómo te ayuda</h2>
+            <ol className="mt-4 space-y-4">
+              {PASOS.map((p, k) => (
+                <li key={p.titulo} className="flex gap-4">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-chacra-700 font-serif text-lg font-semibold text-white" aria-hidden="true">{k + 1}</span>
+                  <div>
+                    <h3 className="text-lg font-semibold">{p.titulo}</h3>
+                    <p className="text-tierra-700">{p.texto}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+        <p className="mt-10 rounded-xl border border-borde bg-lana/60 px-4 py-3 text-sm text-tierra-700">
+          AgroPapa AI es un trabajo académico y <strong className="text-tierra-900">no reemplaza la visita de un agrónomo</strong>.
+          Ante una infección fuerte, consulta a la agencia agraria de tu zona.
+        </p>
+      </section>
+    </>
+  )
+}
