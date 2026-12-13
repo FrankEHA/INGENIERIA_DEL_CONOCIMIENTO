@@ -47,11 +47,11 @@ pip install -r requirements-dev.txt
 python app.py
 ```
 
-En un Space ZeroGPU, solo la transcripción de Whisper usa la GPU (`@spaces.GPU`); si la cuota
-se agota, se transcribe en CPU. Los demás modelos corren siempre en CPU. El `Dockerfile` del
+Whisper se ejecuta en CPU (unos 600 ms por audio en el Space). Con la variable `WHISPER_EN_GPU=1`
+se intenta la GPU de ZeroGPU (`@spaces.GPU`) y, si falla o se agota la cuota, se vuelve a la CPU. Los demás modelos corren siempre en CPU. El `Dockerfile` del
 repositorio de GitHub permite correr lo mismo en un contenedor con CPU.
 
 Variables de entorno opcionales: `ORIGENES_PERMITIDOS` (orígenes de CORS separados por comas),
-`CLIMA_CACHE_S` (segundos que se guarda el pronóstico) y `PRECARGAR_WHISPER_SMALL=1`.
+`CLIMA_CACHE_S` (segundos que se guarda el pronóstico), `PRECARGAR_WHISPER_SMALL=1` y `WHISPER_EN_GPU=1`.
 
 *Esta herramienta es un apoyo académico y no reemplaza la visita de un agrónomo.*

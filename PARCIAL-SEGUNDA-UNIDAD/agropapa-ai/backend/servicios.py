@@ -39,6 +39,9 @@ SAMPLE_RATE = 16000
 CLIMA_CACHE_S = int(os.environ.get("CLIMA_CACHE_S", 3 * 3600))
 PRECARGAR_SMALL = os.environ.get("PRECARGAR_WHISPER_SMALL", "0") == "1"
 EN_ZEROGPU = os.environ.get("SPACES_ZERO_GPU", "").lower() in ("1", "t", "true")
+# Whisper tiny tarda unos 600 ms en la CPU del Space: la GPU solo se intenta si WHISPER_EN_GPU=1
+# (la función @spaces.GPU sigue definida porque ZeroGPU exige al menos una).
+WHISPER_EN_GPU = os.environ.get("WHISPER_EN_GPU", "0") == "1"
 GPU_DURACION_S = 20     # tiempo de GPU reservado por transcripción (Whisper tiny tarda menos de 2 s en GPU)
 
 ESTADO: dict[str, dict] = {m: {"cargado": False, "error": None, "segundos_carga": None} for m in MODULOS}
@@ -176,6 +179,7 @@ def _cargar_audio():
 def cargar() -> None:
     """Carga los cuatro módulos una sola vez (se llama al iniciar el servidor)."""
     ESTADO["audio"]["zerogpu"] = EN_ZEROGPU
+    ESTADO["audio"]["whisper_en_gpu"] = EN_ZEROGPU and WHISPER_EN_GPU
     # Whisper (torch) se carga ANTES que TensorFlow: en Linux, si TensorFlow carga primero sus
     # bibliotecas nativas (CUDA, abseil, protobuf), crear el pipeline de torch termina en segfault.
     _cargar_modulo("audio", _cargar_audio)
@@ -282,7 +286,7 @@ def predecir_audio(datos: bytes, modelo: str = WHISPER_POR_DEFECTO) -> dict:
         raise EntradaInvalida("El audio es demasiado corto o está vacío.")
     t = time.perf_counter()
     transcripcion, dispositivo, aviso = None, "cpu", None
-    if EN_ZEROGPU:
+    if EN_ZEROGPU and WHISPER_EN_GPU:
         try:
             transcripcion, dispositivo = transcribir_en_gpu(y, WHISPER[modelo]), "gpu"
         except Exception as e:  # cuota agotada, cola llena o GPU no disponible: respaldo en CPU
