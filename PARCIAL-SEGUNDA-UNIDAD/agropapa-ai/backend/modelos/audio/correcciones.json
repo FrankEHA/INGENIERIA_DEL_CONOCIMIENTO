@@ -1,0 +1,85 @@
+{
+  "version": 2,
+  "reglas": [
+    {
+      "patron": "\\bracha(s)?\\b",
+      "reemplazo": "rancha\\1"
+    },
+    {
+      "patron": "\\b(ph|f)[iy]t[oó](ph|f|p)?th?[oóe]ra\\b|\\bfitostora\\b",
+      "reemplazo": "phytophthora"
+    },
+    {
+      "patron": "\\binfest[aá]n[sz]?\\b",
+      "reemplazo": "infestans"
+    },
+    {
+      "patron": "\\bal\\s+ternari[ao]\\b|\\balter\\s+naria\\b|\\balternari[ao]\\b|\\balternaría\\b",
+      "reemplazo": "alternaria"
+    },
+    {
+      "patron": "\\bsolan[iy]\\b|\\bsolani\\b",
+      "reemplazo": "solani"
+    },
+    {
+      "patron": "\\btis[oó]n\\b|\\btiso en\\b|\\btisón\\b|\\btizon\\b",
+      "reemplazo": "tizón"
+    },
+    {
+      "patron": "\\bmildi[uú]\\b|\\bmildeu\\b|\\bmildiú\\b",
+      "reemplazo": "mildiu"
+    },
+    {
+      "patron": "\\bbotritis\\b|\\bbotrites\\b",
+      "reemplazo": "botrytis"
+    },
+    {
+      "patron": "\\bpiricularia\\b|\\bpiriculari[ao]\\b",
+      "reemplazo": "pyricularia"
+    },
+    {
+      "patron": "\\bhielo\\s+fung[oó]so\\b",
+      "reemplazo": "hielo fungoso"
+    },
+    {
+      "patron": "\\bpapá\\b",
+      "reemplazo": "papa"
+    },
+    {
+      "patron": "\\bpelu[cs]il+a\\b|\\bpelucita\\b|\\bpelusita\\b",
+      "reemplazo": "pelusilla"
+    },
+    {
+      "patron": "\\bplomiso\\b",
+      "reemplazo": "plomizo"
+    },
+    {
+      "patron": "\\bnegrusco\\b",
+      "reemplazo": "negruzco"
+    },
+    {
+      "patron": "\\bconc[eé]ntric[oa]s?\\b|\\bconcentricas?\\b",
+      "reemplazo": "concéntricos"
+    },
+    {
+      "patron": "\\bfun[gj]u?icidas?\\b",
+      "reemplazo": "fungicida"
+    },
+    {
+      "patron": "\\baporq[eu]e?\\b",
+      "reemplazo": "aporque"
+    },
+    {
+      "patron": "\\ben vez de (la|las) hojas?\\b",
+      "reemplazo": "envés de la hoja"
+    },
+    {
+      "patron": "\\benves\\b",
+      "reemplazo": "envés"
+    },
+    {
+      "patron": "\\bemb[eé]s\\b",
+      "reemplazo": "envés"
+    }
+  ]
+}

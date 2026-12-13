@@ -1,0 +1,28 @@
+{
+  "clases": [
+    "sana",
+    "tizon_tardio",
+    "tizon_temprano"
+  ],
+  "descripcion": {
+    "tizon_temprano": "Tizón temprano (Alternaria solani): manchas cafés con anillos concéntricos",
+    "sana": "Hoja sana: sin síntomas visibles",
+    "tizon_tardio": "Tizón tardío o rancha (Phytophthora infestans): lesiones oscuras de avance rápido"
+  },
+  "equivalencia_texto": {
+    "tizon_temprano": "tizon_temprano_papa",
+    "tizon_tardio": "rancha_papa",
+    "sana": null
+  },
+  "clases_origen": {
+    "tizon_temprano": "earlyblt",
+    "sana": "healthy",
+    "tizon_tardio": "lateblt"
+  },
+  "img_size": [
+    224,
+    224
+  ],
+  "entrada": "RGB 224x224, valores 0-255 (la normalización está dentro del modelo)",
+  "umbral_confianza": 0.6
+}

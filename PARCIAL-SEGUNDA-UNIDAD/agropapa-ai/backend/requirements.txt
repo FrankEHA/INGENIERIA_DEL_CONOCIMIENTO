@@ -1,0 +1,29 @@
+# Versiones fijadas: TensorFlow, Keras, numpy, transformers y scikit-learn son las mismas con las que
+# se guardaron los modelos en Colab (ver modelos/*/metadata.json y el metadata.json de cada .keras).
+# Python 3.13.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Modelos
+tensorflow==2.21.0
+keras==3.15.1
+numpy==2.4.6
+pandas==2.2.3
+Pillow==13.0.0
+scikit-learn==1.6.1
+joblib==1.6.0
+torch==2.14.1+cpu
+transformers==5.24.1
+sentence-transformers==6.3.0
+huggingface_hub==2.7.0
+librosa==1.0.1
+soundfile==0.14.0
+requests==2.34.2
+
+# API
+fastapi==0.168.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+
+# Pruebas
+pytest==9.2.0
+httpx==0.29.0

@@ -1,0 +1,6 @@
+Modelo,Enfoque,Val F1 (mejor),Test Accuracy,Test F1 macro,Test AUC,Épocas,Minutos,Parámetros,Tamaño (MB)
+CNN Baseline,Desde cero,0.9896,0.9925,0.9924,0.9985,50,49.7,391107,7.6
+MobileNetV2,Fine-tuning,0.9931,0.9949,0.9948,0.9981,28,21.8,2261827,42.8
+MobileNetV2,Solo cabeza (base congelada),0.9852,0.985,0.9849,0.9984,10,5.4,2261827,9.3
+EfficientNetB0,Fine-tuning,0.9962,0.9939,0.9938,0.9976,44,54.5,4053414,77.0
+EfficientNetB0,Solo cabeza (base congelada),0.9856,0.9853,0.9852,0.9981,10,6.7,4053414,16.4

@@ -1,0 +1,4 @@
+tensorflow==2.21.0
+numpy==2.4.6
+pandas==2.2.3
+requests

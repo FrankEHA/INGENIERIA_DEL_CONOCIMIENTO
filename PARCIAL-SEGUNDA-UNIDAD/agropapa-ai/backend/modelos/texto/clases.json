@@ -1,0 +1,30 @@
+{
+  "clases": [
+    "antracnosis_mango",
+    "botrytis_arandano",
+    "botrytis_fresa",
+    "buenas_practicas_papa",
+    "oidio_mildiu_vid",
+    "pyricularia_arroz",
+    "rancha_papa",
+    "roya_cafe",
+    "tizon_temprano_papa"
+  ],
+  "tipo_modelo": "tfidf",
+  "nombre_modelo": "TF-IDF + LR",
+  "equivalencia_imagen": {
+    "rancha_papa": "tizon_tardio",
+    "tizon_temprano_papa": "tizon_temprano"
+  },
+  "clases_papa": [
+    "buenas_practicas_papa",
+    "rancha_papa",
+    "tizon_temprano_papa"
+  ],
+  "umbral_confianza": 0.5,
+  "umbral_papa": 0.5,
+  "min_terminos": 2,
+  "modelo_embeddings": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "bert_max_len": 128,
+  "eleccion": "decisión del equipo (2026-12-12): TF-IDF + LR, mejor F1 macro en test (0.7816) y no confunde \"manchas cafés con anillos concéntricos\" con roya del café"
+}

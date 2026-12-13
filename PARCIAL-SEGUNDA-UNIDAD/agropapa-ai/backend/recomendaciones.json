@@ -1,0 +1,94 @@
+{
+  "version": "0.1-borrador",
+  "nota": "Textos de borrador. El equipo debe verificar cada uno contra las publicaciones del INIA (hoja volante sobre la rancha; compendio de papa, 2002) y SENASA, y cambiar 'verificado' a true. No se incluyen dosis ni nombres comerciales de fungicidas a propósito.",
+  "recomendaciones": {
+    "tizon_tardio": {
+      "alto": {
+        "titulo": "Rancha con clima favorable: actuar de inmediato",
+        "texto": "La rancha avanza muy rápido con humedad alta y lluvias. Actúa en los próximos días para evitar que se extienda a toda la chacra.",
+        "acciones": [
+          "Retira y entierra o quema fuera de la chacra las plantas y hojas muy afectadas.",
+          "Consulta a un técnico agrario o a la agencia agraria sobre el control químico adecuado para tu zona; no apliques productos sin recomendación.",
+          "Revisa toda la chacra, en especial el envés de las hojas, cada dos o tres días.",
+          "Haz un aporque alto para proteger los tubérculos.",
+          "Evita regar por aspersión mientras dure el clima húmedo."
+        ],
+        "fuente": "Por verificar: INIA, hoja volante sobre la rancha de la papa; INIA (2002), compendio de papa; SENASA.",
+        "verificado": false
+      },
+      "bajo": {
+        "titulo": "Rancha con clima poco favorable",
+        "texto": "Hay síntomas de rancha, aunque el clima de los próximos días no favorece mucho su avance. Es buen momento para controlarla antes de que vuelvan las lluvias.",
+        "acciones": [
+          "Retira las hojas y plantas afectadas y sácalas de la chacra.",
+          "Consulta a un técnico agrario sobre el control adecuado para tu zona.",
+          "Sigue revisando la chacra cada semana y después de cada lluvia."
+        ],
+        "fuente": "Por verificar: INIA, hoja volante sobre la rancha de la papa; INIA (2002), compendio de papa; SENASA.",
+        "verificado": false
+      }
+    },
+    "tizon_temprano": {
+      "alto": {
+        "titulo": "Tizón temprano (alternaria) con clima húmedo",
+        "texto": "El tizón temprano suele empezar en las hojas de abajo, con manchas cafés de anillos concéntricos. El clima húmedo de los próximos días también favorece a la rancha.",
+        "acciones": [
+          "Retira las hojas bajeras afectadas y sácalas de la chacra.",
+          "Consulta a un técnico agrario sobre el control adecuado para tu zona.",
+          "Revisa la chacra cada dos o tres días para detectar a tiempo una posible rancha.",
+          "Para las próximas campañas, rota el cultivo y usa semilla de buena calidad."
+        ],
+        "fuente": "Por verificar: INIA (2002), compendio de papa; SENASA.",
+        "verificado": false
+      },
+      "bajo": {
+        "titulo": "Tizón temprano (alternaria)",
+        "texto": "El tizón temprano suele empezar en las hojas de abajo y avanza más lento que la rancha.",
+        "acciones": [
+          "Retira las hojas bajeras afectadas y sácalas de la chacra.",
+          "Mantén una fertilización equilibrada; las plantas débiles son más sensibles.",
+          "Consulta a un técnico agrario si las manchas siguen avanzando.",
+          "Para las próximas campañas, rota el cultivo."
+        ],
+        "fuente": "Por verificar: INIA (2002), compendio de papa; SENASA.",
+        "verificado": false
+      }
+    },
+    "sana": {
+      "alto": {
+        "titulo": "Sin síntomas, pero con clima de riesgo",
+        "texto": "Por ahora no hay síntomas, pero el clima de los próximos días favorece la rancha. La prevención es más efectiva que el control.",
+        "acciones": [
+          "Revisa la chacra cada dos o tres días, sobre todo después de lluvias o neblinas.",
+          "Mira el envés de las hojas: la rancha aparece como manchas oscuras con una pelusilla blanca.",
+          "Consulta a un técnico agrario sobre medidas preventivas para tu zona.",
+          "Evita regar por aspersión mientras dure el clima húmedo."
+        ],
+        "fuente": "Por verificar: INIA, hoja volante sobre la rancha de la papa; SENASA.",
+        "verificado": false
+      },
+      "bajo": {
+        "titulo": "Sin síntomas",
+        "texto": "No se observan síntomas y el clima de los próximos días es poco favorable para la rancha.",
+        "acciones": [
+          "Sigue revisando la chacra cada semana.",
+          "Mantén las buenas prácticas: semilla de calidad, aporque oportuno y rotación de cultivos."
+        ],
+        "fuente": "Por verificar: INIA (2002), compendio de papa; SENASA.",
+        "verificado": false
+      }
+    },
+    "consulta_buenas_practicas": {
+      "titulo": "Buenas prácticas en el cultivo de papa",
+      "texto": "Tu mensaje es una consulta sobre el manejo del cultivo. Estas son prácticas generales; para tu caso concreto consulta a la agencia agraria de tu zona.",
+      "acciones": [
+        "Usa semilla de buena calidad, de preferencia certificada.",
+        "Rota el cultivo: no siembres papa en el mismo terreno campaña tras campaña.",
+        "Haz el aporque en el momento oportuno para proteger los tubérculos.",
+        "Revisa la chacra con frecuencia para detectar a tiempo plagas y enfermedades."
+      ],
+      "fuente": "Por verificar: SENASA, guía de buenas prácticas agrícolas en papa; INIA (2002), compendio de papa.",
+      "verificado": false
+    }
+  }
+}

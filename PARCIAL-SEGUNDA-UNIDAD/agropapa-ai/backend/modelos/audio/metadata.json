@@ -1,0 +1,136 @@
+{
+  "modulo": "audio",
+  "version": "1.0",
+  "fecha": "2026-12-13T02:12:51",
+  "mlflow_run_id": "deb4b8afa82e4988a3099d0ea4563867",
+  "config": {
+    "whisper_modelos": [
+      "openai/whisper-tiny",
+      "openai/whisper-small",
+      "openai/whisper-large-v3-turbo"
+    ],
+    "whisper_despliegue": "openai/whisper-small",
+    "idioma": "spanish",
+    "chunk_s": 30,
+    "batch_size": 8,
+    "fraccion_seleccion": 0.5,
+    "n_referencias": 30,
+    "seed": 42
+  },
+  "dataset": {
+    "audios": 166,
+    "minutos": 89.8,
+    "por_clase": {
+      "otras_enfermedades": 73,
+      "rancha_papa": 38,
+      "tizon_temprano_papa": 35,
+      "buenas_practicas_papa": 20
+    },
+    "excluidos": [],
+    "fuente": "Fragmentos de videos públicos de instituciones y canales agrícolas (uso académico)"
+  },
+  "whisper": [
+    {
+      "modelo": "whisper-tiny",
+      "WER relativo (%)": 30.5,
+      "Minutos de proceso": 1.3,
+      "Veces más rápido que el tiempo real": 67.1
+    },
+    {
+      "modelo": "whisper-small",
+      "WER relativo (%)": 13.5,
+      "Minutos de proceso": 4.4,
+      "Veces más rápido que el tiempo real": 20.3
+    },
+    {
+      "modelo": "whisper-large-v3-turbo",
+      "WER relativo (%)": 0.0,
+      "Minutos de proceso": 3.2,
+      "Veces más rápido que el tiempo real": 28.2
+    }
+  ],
+  "referencias_revisadas": 0,
+  "pipeline": [
+    {
+      "Modelo de texto": "TF-IDF + LR",
+      "Transcripción": "sin correcciones",
+      "Selección: F1 macro": 0.5934,
+      "Selección: accuracy": 0.587,
+      "Evaluación: F1 macro": 0.6842,
+      "Evaluación: accuracy": 0.6809,
+      "Todos: F1 macro": 0.6393
+    },
+    {
+      "Modelo de texto": "TF-IDF + LR",
+      "Transcripción": "con correcciones",
+      "Selección: F1 macro": 0.6625,
+      "Selección: accuracy": 0.6739,
+      "Evaluación: F1 macro": 0.7055,
+      "Evaluación: accuracy": 0.7021,
+      "Todos: F1 macro": 0.6856
+    },
+    {
+      "Modelo de texto": "Embeddings + LR",
+      "Transcripción": "sin correcciones",
+      "Selección: F1 macro": 0.6378,
+      "Selección: accuracy": 0.6087,
+      "Evaluación: F1 macro": 0.6357,
+      "Evaluación: accuracy": 0.5957,
+      "Todos: F1 macro": 0.6364
+    },
+    {
+      "Modelo de texto": "Embeddings + LR",
+      "Transcripción": "con correcciones",
+      "Selección: F1 macro": 0.6826,
+      "Selección: accuracy": 0.6522,
+      "Evaluación: F1 macro": 0.6357,
+      "Evaluación: accuracy": 0.5957,
+      "Todos: F1 macro": 0.659
+    },
+    {
+      "Modelo de texto": "BiLSTM",
+      "Transcripción": "sin correcciones",
+      "Selección: F1 macro": 0.2302,
+      "Selección: accuracy": 0.2826,
+      "Evaluación: F1 macro": 0.3727,
+      "Evaluación: accuracy": 0.4043,
+      "Todos: F1 macro": 0.3028
+    },
+    {
+      "Modelo de texto": "BiLSTM",
+      "Transcripción": "con correcciones",
+      "Selección: F1 macro": 0.2663,
+      "Selección: accuracy": 0.3043,
+      "Evaluación: F1 macro": 0.3727,
+      "Evaluación: accuracy": 0.4043,
+      "Todos: F1 macro": 0.3205
+    },
+    {
+      "Modelo de texto": "BETO (fine-tuning)",
+      "Transcripción": "sin correcciones",
+      "Selección: F1 macro": 0.6099,
+      "Selección: accuracy": 0.6304,
+      "Evaluación: F1 macro": 0.517,
+      "Evaluación: accuracy": 0.5319,
+      "Todos: F1 macro": 0.5638
+    },
+    {
+      "Modelo de texto": "BETO (fine-tuning)",
+      "Transcripción": "con correcciones",
+      "Selección: F1 macro": 0.6099,
+      "Selección: accuracy": 0.6304,
+      "Evaluación: F1 macro": 0.517,
+      "Evaluación: accuracy": 0.5319,
+      "Todos: F1 macro": 0.5638
+    }
+  ],
+  "modelo_texto_elegido": "Embeddings + LR",
+  "umbral_confianza": 0.5,
+  "usar_correcciones": true,
+  "reglas_correccion": 19,
+  "entorno": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1"
+  }
+}

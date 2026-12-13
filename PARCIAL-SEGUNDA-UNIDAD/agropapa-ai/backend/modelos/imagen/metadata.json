@@ -1,0 +1,101 @@
+{
+  "modulo": "imagen",
+  "version": "1.0",
+  "fecha": "2026-12-12T22:32:10",
+  "modelo": "EfficientNetB0",
+  "mlflow_run_id": "096b29ef82324fc19883eafa275e61d0",
+  "config": {
+    "n_imagenes": 20000,
+    "img_size": [
+      224,
+      224
+    ],
+    "batch_size": 32,
+    "split": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "epocas_max": 50,
+    "epocas_cabeza": 10,
+    "patience": 15,
+    "lr_cabeza": 0.001,
+    "lr_finetuning": 0.0001,
+    "lr_baseline": 0.001,
+    "label_smoothing": 0.1,
+    "dropout": 0.3,
+    "umbral_confianza": 0.6,
+    "seed": 42
+  },
+  "dataset": {
+    "principal": "Irish Potato Imagery Dataset (Laizer y Mduma, 2025), HF Project-AgML/potato_leaf_blight, CC BY 4.0",
+    "imagenes": 19549,
+    "split": {
+      "train": {
+        "sana": 4666,
+        "tizon_tardio": 4666,
+        "tizon_temprano": 4352
+      },
+      "val": {
+        "sana": 1000,
+        "tizon_tardio": 1000,
+        "tizon_temprano": 932
+      },
+      "test": {
+        "sana": 1000,
+        "tizon_tardio": 1000,
+        "tizon_temprano": 933
+      }
+    },
+    "externo": "Cajamarca, Perú (Mendeley, DOI 10.17632/kh8xjh2zyh.1)"
+  },
+  "metricas_test": {
+    "accuracy": 0.9939,
+    "f1_macro": 0.9938,
+    "auc_macro": 0.9976
+  },
+  "metricas_cajamarca": {
+    "accuracy": 0.6198,
+    "f1_macro_2clases": 0.5985,
+    "n": 484
+  },
+  "reporte_por_clase": {
+    "sana": {
+      "precision": 0.999000999000999,
+      "recall": 1.0,
+      "f1-score": 0.9995002498750625,
+      "support": 1000.0
+    },
+    "tizon_tardio": {
+      "precision": 0.9851778656126482,
+      "recall": 0.997,
+      "f1-score": 0.9910536779324056,
+      "support": 1000.0
+    },
+    "tizon_temprano": {
+      "precision": 0.9978260869565218,
+      "recall": 0.9839228295819936,
+      "f1-score": 0.9908256880733946,
+      "support": 933.0
+    },
+    "accuracy": 0.9938629389703375,
+    "macro avg": {
+      "precision": 0.9940016505233897,
+      "recall": 0.9936409431939978,
+      "f1-score": 0.9937932052936208,
+      "support": 2933.0
+    },
+    "weighted avg": {
+      "precision": 0.9939142869908224,
+      "recall": 0.9938629389703375,
+      "f1-score": 0.9938609937879117,
+      "support": 2933.0
+    }
+  },
+  "entorno": {
+    "python": "3.13.18",
+    "tensorflow": "2.21.0",
+    "numpy": "2.4.6",
+    "gpu": "[PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]"
+  }
+}

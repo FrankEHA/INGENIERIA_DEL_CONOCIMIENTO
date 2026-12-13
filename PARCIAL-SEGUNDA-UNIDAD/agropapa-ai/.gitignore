@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.pytest_cache/
+node_modules/
+dist/
+backend/registros/
+backend/modelos/texto/modelo_bert/
+backend/modelos/imagen/modelo_imagen_entrenamiento.keras

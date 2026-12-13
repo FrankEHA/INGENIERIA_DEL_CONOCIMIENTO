@@ -1,0 +1,143 @@
+{
+  "modulo": "serie",
+  "version": "1.0",
+  "fecha": "2026-12-12T23:53:55",
+  "modelo": "GRU (ventana 60 días)",
+  "mlflow_run_id": "932f558d915646b6996b0ce639fcb9f8",
+  "config": {
+    "lat": -12.0814,
+    "lon": -75.1617,
+    "window": 60,
+    "horizon": 4,
+    "split": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "units": [
+      64,
+      32
+    ],
+    "dropout": 0.2,
+    "dense": 32,
+    "learning_rate": 0.001,
+    "batch_size": 64,
+    "epocas_max": 150,
+    "patience": 15,
+    "seed": 42
+  },
+  "dataset": {
+    "fuente": "NASA POWER, datos diarios MERRA-2, comunidad AG",
+    "lat": -12.0814,
+    "lon": -75.1617,
+    "periodo": "2000-01-01 a 2026-12-09",
+    "dias": 9840,
+    "train": "2000-01-01 a 2018-11-09",
+    "val": "2018-11-10 a 2022-11-24",
+    "test": "2022-11-25 a 2026-12-09"
+  },
+  "metricas_test": {
+    "T2M_MIN": {
+      "MAE": 1.2719,
+      "RMSE": 1.5372,
+      "R2": 0.2552
+    },
+    "T2M_MAX": {
+      "MAE": 1.3428,
+      "RMSE": 1.7194,
+      "R2": 0.3142
+    },
+    "RH2M": {
+      "MAE": 3.4198,
+      "RMSE": 4.4335,
+      "R2": 0.5049
+    },
+    "PRECTOTCORR": {
+      "MAE": 1.3444,
+      "RMSE": 3.3381,
+      "R2": 0.0491
+    },
+    "riesgo": {
+      "exactitud": 0.7877,
+      "f1_macro": 0.3845
+    },
+    "riesgo_enfoque1_clima": {
+      "Exactitud": 0.7877,
+      "F1 macro": 0.3845,
+      "Recall favorable o más": 0.2392,
+      "Recall muy favorable": 0.0058,
+      "Falsas alarmas": 0.1641
+    },
+    "riesgo_enfoque2_directo": {
+      "Exactitud": 0.6443,
+      "F1 macro": 0.4871,
+      "Recall favorable o más": 0.7884,
+      "Recall muy favorable": 0.6433,
+      "Falsas alarmas": 0.5628
+    },
+    "riesgo_fuente_app": "directo"
+  },
+  "baselines_test": [
+    {
+      "Modelo": "LSTM",
+      "MAE T2M_MIN": 1.384,
+      "R2 T2M_MIN": 0.127,
+      "MAE T2M_MAX": 1.375,
+      "R2 T2M_MAX": 0.289,
+      "MAE RH2M": 3.633,
+      "R2 RH2M": 0.451,
+      "MAE PRECTOTCORR": 1.379,
+      "R2 PRECTOTCORR": 0.028
+    },
+    {
+      "Modelo": "GRU",
+      "MAE T2M_MIN": 1.268,
+      "R2 T2M_MIN": 0.256,
+      "MAE T2M_MAX": 1.353,
+      "R2 T2M_MAX": 0.306,
+      "MAE RH2M": 3.422,
+      "R2 RH2M": 0.504,
+      "MAE PRECTOTCORR": 1.35,
+      "R2 PRECTOTCORR": 0.054
+    },
+    {
+      "Modelo": "Persistencia",
+      "MAE T2M_MIN": 1.395,
+      "R2 T2M_MIN": -0.052,
+      "MAE T2M_MAX": 1.648,
+      "R2 T2M_MAX": -0.124,
+      "MAE RH2M": 4.088,
+      "R2 RH2M": 0.256,
+      "MAE PRECTOTCORR": 1.667,
+      "R2 PRECTOTCORR": -0.213
+    },
+    {
+      "Modelo": "Media móvil 7 días",
+      "MAE T2M_MIN": 1.308,
+      "R2 T2M_MIN": 0.121,
+      "MAE T2M_MAX": 1.385,
+      "R2 T2M_MAX": 0.229,
+      "MAE RH2M": 3.544,
+      "R2 RH2M": 0.44,
+      "MAE PRECTOTCORR": 1.521,
+      "R2 PRECTOTCORR": 0.165
+    },
+    {
+      "Modelo": "Climatología",
+      "MAE T2M_MIN": 1.542,
+      "R2 T2M_MIN": -0.097,
+      "MAE T2M_MAX": 1.615,
+      "R2 T2M_MAX": 0.071,
+      "MAE RH2M": 4.242,
+      "R2 RH2M": 0.254,
+      "MAE PRECTOTCORR": 1.526,
+      "R2 PRECTOTCORR": 0.08
+    }
+  ],
+  "entorno": {
+    "python": "3.13.18",
+    "tensorflow": "2.21.0",
+    "numpy": "2.4.6"
+  },
+  "corregido": "2026-12-12, equipo: config.window pasa de 30 a 60, que es la ventana real del modelo (entrada [None, 60, 7] en modelo_serie.keras y \"window\": 60 en config_serie.json)."
+}

@@ -1,0 +1,162 @@
+{
+  "modulo": "texto",
+  "version": "1.0",
+  "fecha": "2026-12-13T00:59:54",
+  "modelo": "TF-IDF + LR",
+  "tipo": "tfidf",
+  "metricas_test": {
+    "Val F1 macro": 0.7522,
+    "Test accuracy": 0.7552,
+    "Test F1 macro": 0.7816,
+    "Coloquial accuracy": 0.7143,
+    "Segundos": 1.1489
+  },
+  "mlflow_run_id": "e65d92efc3f148c98f1876e5d31f5e59",
+  "config": {
+    "tfidf_ngramas": [
+      1,
+      2
+    ],
+    "tfidf_min_df": 2,
+    "tfidf_max_features": 20000,
+    "lr_C": 10.0,
+    "modelo_embeddings": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "bilstm_vocab": 8000,
+    "bilstm_max_len": 100,
+    "bilstm_emb_dim": 128,
+    "bilstm_units": 64,
+    "bilstm_dropout": 0.4,
+    "bilstm_lr": 0.001,
+    "bilstm_epocas": 100,
+    "bilstm_patience": 15,
+    "bilstm_batch": 32,
+    "modelo_bert": "dccuchile/bert-base-spanish-wwm-cased",
+    "bert_max_len": 128,
+    "bert_lr": 2e-05,
+    "bert_batch": 16,
+    "bert_epocas": 15,
+    "bert_patience": 4,
+    "bert_weight_decay": 0.01,
+    "bert_warmup": 0.1,
+    "umbral_confianza": 0.5,
+    "seed": 42
+  },
+  "dataset": {
+    "descripcion": "Corpus propio: boletines SENAMHI, guía BPA papa SENASA, documentos técnicos INIA (web scraping ético)",
+    "version": "v2_ampliado",
+    "textos": 1027,
+    "clases": 9,
+    "split": {
+      "train": 730,
+      "val": 154,
+      "test": 143
+    }
+  },
+  "comparacion": {
+    "TF-IDF + LR": {
+      "Val F1 macro": 0.7522,
+      "Test accuracy": 0.7552,
+      "Test F1 macro": 0.7816,
+      "Coloquial accuracy": 0.7143,
+      "Segundos": 1.1489
+    },
+    "Embeddings + LR": {
+      "Val F1 macro": 0.7034,
+      "Test accuracy": 0.6993,
+      "Test F1 macro": 0.7105,
+      "Coloquial accuracy": 0.8095,
+      "Segundos": 2.7299
+    },
+    "BiLSTM": {
+      "Val F1 macro": 0.6852,
+      "Test accuracy": 0.7622,
+      "Test F1 macro": 0.744,
+      "Coloquial accuracy": 0.4286,
+      "Segundos": 25.2819
+    },
+    "BETO (fine-tuning)": {
+      "Val F1 macro": 0.8046,
+      "Test accuracy": 0.7692,
+      "Test F1 macro": 0.7549,
+      "Coloquial accuracy": 0.5238,
+      "Segundos": 556.534
+    }
+  },
+  "reporte_test_beto": {
+    "antracnosis_mango": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.9090909090909091,
+      "support": 6.0
+    },
+    "botrytis_arandano": {
+      "precision": 0.8571428571428571,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.75,
+      "support": 9.0
+    },
+    "botrytis_fresa": {
+      "precision": 0.875,
+      "recall": 0.6363636363636364,
+      "f1-score": 0.7368421052631579,
+      "support": 11.0
+    },
+    "buenas_practicas_papa": {
+      "precision": 0.9090909090909091,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.8695652173913043,
+      "support": 36.0
+    },
+    "oidio_mildiu_vid": {
+      "precision": 0.5714285714285714,
+      "recall": 1.0,
+      "f1-score": 0.7272727272727273,
+      "support": 4.0
+    },
+    "pyricularia_arroz": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1-score": 0.8,
+      "support": 5.0
+    },
+    "rancha_papa": {
+      "precision": 0.6862745098039216,
+      "recall": 0.8536585365853658,
+      "f1-score": 0.7608695652173914,
+      "support": 41.0
+    },
+    "roya_cafe": {
+      "precision": 0.7777777777777778,
+      "recall": 0.875,
+      "f1-score": 0.8235294117647058,
+      "support": 16.0
+    },
+    "tizon_temprano_papa": {
+      "precision": 0.5555555555555556,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.4166666666666667,
+      "support": 15.0
+    },
+    "accuracy": 0.7692307692307693,
+    "macro avg": {
+      "precision": 0.781363353422177,
+      "recall": 0.7590765377350742,
+      "f1-score": 0.7548707336296514,
+      "support": 143.0
+    },
+    "weighted avg": {
+      "precision": 0.7780930448042747,
+      "recall": 0.7692307692307693,
+      "f1-score": 0.7632543364319327,
+      "support": 143.0
+    }
+  },
+  "entorno": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "tensorflow": "2.21.0",
+    "scikit-learn": "1.6.1"
+  },
+  "corregido": "2026-12-12, equipo: el modelo desplegado es TF-IDF + LR (antes figuraba BETO, que no se usa). \"metricas_test\" copia su fila de \"comparacion\". El reporte por clase original corresponde a BETO y se renombró a \"reporte_test_beto\"."
+}

@@ -1,0 +1,62 @@
+{
+  "riesgo_fuente": "directo",
+  "niveles": [
+    "poco_favorable",
+    "favorable",
+    "muy_favorable"
+  ],
+  "features": [
+    "T2M_MIN",
+    "T2M_MAX",
+    "RH2M",
+    "PRECTOTCORR",
+    "T2M",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "targets": [
+    "T2M_MIN",
+    "T2M_MAX",
+    "RH2M",
+    "PRECTOTCORR"
+  ],
+  "variables_power": [
+    "T2M",
+    "T2M_MAX",
+    "T2M_MIN",
+    "RH2M",
+    "PRECTOTCORR"
+  ],
+  "window": 60,
+  "horizon": 4,
+  "lat": -12.0814,
+  "lon": -75.1617,
+  "scaler_min": [
+    -4.46999979019165,
+    6.849999904632568,
+    40.61000061035156,
+    0.0,
+    3.819999933242798,
+    -0.9999994039535522,
+    -0.9999791979789734
+  ],
+  "scaler_max": [
+    8.220000267028809,
+    21.989999771118164,
+    92.0999984741211,
+    4.241326808929443,
+    12.5,
+    0.9999855756759644,
+    0.9999907612800598
+  ],
+  "log1p": [
+    "PRECTOTCORR"
+  ],
+  "nombres": {
+    "T2M_MIN": "Temp. mínima (°C)",
+    "T2M_MAX": "Temp. máxima (°C)",
+    "T2M": "Temp. media (°C)",
+    "RH2M": "Humedad relativa (%)",
+    "PRECTOTCORR": "Precipitación (mm/día)"
+  }
+}

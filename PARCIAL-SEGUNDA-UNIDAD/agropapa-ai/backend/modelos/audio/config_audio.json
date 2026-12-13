@@ -1,0 +1,9 @@
+{
+  "whisper_despliegue": "openai/whisper-tiny",
+  "idioma": "spanish",
+  "chunk_s": 30,
+  "sample_rate": 16000,
+  "duracion_max_s": 120,
+  "modelo_texto": "Embeddings + LR",
+  "usar_correcciones": true
+}

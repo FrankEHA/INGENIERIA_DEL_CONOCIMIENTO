@@ -1,0 +1,4 @@
+torch
+transformers==5.24.1
+librosa
+numpy

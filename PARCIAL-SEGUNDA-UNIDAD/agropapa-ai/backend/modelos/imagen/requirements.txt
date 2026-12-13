@@ -1,0 +1,6 @@
+tensorflow==2.21.0
+numpy==2.4.6
+Pillow==13.0.0
+pandas==2.2.3
+scikit-learn==1.6.1
+mlflow==3.18.1
