@@ -39,7 +39,7 @@ SAMPLE_RATE = 16000
 CLIMA_CACHE_S = int(os.environ.get("CLIMA_CACHE_S", 3 * 3600))
 PRECARGAR_SMALL = os.environ.get("PRECARGAR_WHISPER_SMALL", "0") == "1"
 EN_ZEROGPU = os.environ.get("SPACES_ZERO_GPU", "").lower() in ("1", "t", "true")
-GPU_DURACION_S = 60     # tiempo de GPU que se reserva por transcripción (cuenta para la cuota diaria)
+GPU_DURACION_S = 20     # tiempo de GPU reservado por transcripción (Whisper tiny tarda menos de 2 s en GPU)
 
 ESTADO: dict[str, dict] = {m: {"cargado": False, "error": None, "segundos_carga": None} for m in MODULOS}
 _BLOQUEOS = {m: threading.Lock() for m in MODULOS}

@@ -4,7 +4,9 @@
 # se guardaron los modelos en Colab. torch 2.13.0 está en la lista de versiones admitidas por ZeroGPU.
 
 # Modelos
-tensorflow==2.21.0
+# tensorflow-cpu: la misma versión sin CUDA. El paquete `tensorflow` de Linux llama a cuInit al iniciar,
+# y después el proceso que ZeroGPU crea (fork) para @spaces.GPU cae con segfault al inicializar CUDA.
+tensorflow-cpu==2.21.0
 keras==3.15.1
 numpy==2.4.6
 pandas==2.2.3

@@ -1,6 +1,6 @@
 # Progreso de AgroPapa AI
 
-*Última actualización: 13 de diciembre de 2026.*
+*Última actualización: 13 de diciembre de 2026 (tarde).*
 
 ## Fases
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | 1 | Backend: rutas de los `predecir_*`, `servicios.py` y endpoints de cada módulo | **Hecha** |
 | 2 | `fusion.py`, `recomendaciones.json`, pruebas y `POST /diagnostico` | **Hecha** |
-| 3 | Gradio en `/gradio`, Dockerfile y prueba local con Docker | **Hecha, falta la prueba en Docker** (Docker no está instalado en esta máquina) |
+| 3 | Gradio en `/gradio` y despliegue en el Space | **Hecha**: https://walkerrd-agropapa-ai.hf.space (SDK Gradio con ZeroGPU) |
 | 4 | Frontend en React | Pendiente |
 | 5 | CI/CD y README final | Pendiente |
 
@@ -41,6 +41,16 @@
 - `backend/convertir_imagen.py`: pasó la verificación (60 imágenes, 100 % de concordancia, diferencia máxima 6.3e-3). Generó `modelo_imagen_f32.keras` (49 MB), que el servidor usa automáticamente.
 - Probado sin Docker: las dependencias fijadas se resuelven para Linux con Python 3.13, y un audio webm/opus funciona con ffmpeg.
 
+### Despliegue en Hugging Face (13 de diciembre, tarde)
+
+- Space `WalkerRD/agropapa-ai` con **SDK Gradio y ZeroGPU** (en esta cuenta el SDK Docker es de pago). Python 3.12.12, Gradio 6.33.0 (`sdk_version`), torch 2.13.0 y `tensorflow-cpu` 2.21.0; ffmpeg por `packages.txt`.
+- Solo la transcripción de Whisper usa la GPU (`servicios.transcribir_en_gpu`, `@spaces.GPU`, 20 s); si falla o se agota la cuota, se transcribe en CPU y la respuesta lo indica en `aviso`.
+- Medido en el Space: foto con Grad-CAM, unos 250 ms; foto y audio webm de 10 s, de 1.3 a 1.7 s. Whisper tarda 435 ms en GPU (1.45 s la primera vez) y de 540 a 650 ms en CPU.
+- Las peticiones sin identificar usan la cuota anónima de ZeroGPU (2 minutos al día); con la cuota agotada, el audio va a CPU.
+- Los cuatro intentos de despliegue: (1) `packages.txt` con CRLF, (2) segfault al cargar torch después de TensorFlow, (3) RUNNING, pero la GPU caía porque `tensorflow` llamaba a `cuInit` antes del fork, (4) `tensorflow-cpu`: RUNNING y audio en GPU.
+- **Commit de respaldo del Space** (la última versión que funcionaba antes de `tensorflow-cpu`, con audio en CPU): `5a2721e6f3a424d324652c08dfeff31605787478`. En GitHub: `95a8585`.
+- `Dockerfile` y `.dockerignore` siguen en GitHub como alternativa con CPU, pero no se suben al Space.
+
 ## Decisiones del 13 de diciembre
 
 1. Umbrales del texto: `umbral_papa` = 0.7 y `min_terminos` = 2.
@@ -70,14 +80,13 @@
 
 ## Siguiente paso exacto
 
-1. Hacer la prueba en Docker: `docker build -t agropapa backend` y `docker run -p 7860:7860 agropapa`. Luego `/salud`, `/diagnostico` con una foto y con un webm.
-2. Empezar la **fase 4**: frontend en React (Vite, Tailwind y Recharts) que consuma la API.
+Empezar la **fase 4**: frontend en React (Vite, Tailwind y Recharts) con `VITE_API_URL=https://walkerrd-agropapa-ai.hf.space`, y agregar el dominio de Vercel a `ORIGENES_PERMITIDOS` (variable del Space).
 
 ## Cómo correr el backend en local
 
 ```
 cd backend
-.venv/Scripts/python -m uvicorn app:app --port 7860
+.venv/Scripts/python app.py
 ```
 
 La documentación interactiva queda en http://127.0.0.1:7860/docs. Las pruebas se corren con `.venv/Scripts/python -m pytest`.

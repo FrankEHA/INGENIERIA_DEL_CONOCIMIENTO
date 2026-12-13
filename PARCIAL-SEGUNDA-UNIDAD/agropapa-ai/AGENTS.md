@@ -109,7 +109,8 @@ En la cuenta del equipo el SDK Docker es de pago, así que el Space usa el **SDK
 - README del Space: `sdk: gradio`, `sdk_version` fijo (la versión de Gradio de `requirements-dev.txt`), `python_version: "3.12.12"` (ZeroGPU solo admite 3.10.13 y 3.12.12) y `app_file: app.py`. Sin `app_port`.
 - `app.py` importa `spaces` antes que torch y que Gradio, monta Gradio con `gr.mount_gradio_app(app, demo, path="/gradio")`, marca `app.zerogpu = True` y, en `__main__`, levanta uvicorn en el puerto 7860.
 - ZeroGPU exige al menos una función `@spaces.GPU`: es la transcripción de Whisper (`servicios.transcribir_en_gpu`), que copia el modelo a `cuda` dentro de la función. Si falla o se agota la cuota, se transcribe en CPU. TensorFlow corre siempre en CPU (`tf.config.set_visible_devices([], "GPU")`).
-- `requirements.txt` sin Gradio (lo instala `sdk_version`), con `spaces` y un torch admitido por ZeroGPU (2.13.0). Todas las versiones deben tener paquetes para Python 3.12.
+- `requirements.txt` sin Gradio (lo instala `sdk_version`), con `spaces` sin versión fija (Hugging Face impone la suya), un torch admitido por ZeroGPU (2.13.0) y **`tensorflow-cpu`** (el paquete `tensorflow` de Linux llama a `cuInit` y el proceso que ZeroGPU crea con fork para `@spaces.GPU` cae con segfault). Todas las versiones deben tener paquetes para Python 3.12.
+- Whisper (torch) se carga antes que TensorFlow. Fines de línea LF en todo (`* text=auto eol=lf`; `tests/test_archivos.py` lo comprueba, porque `upload_folder` sube los archivos tal cual).
 - Subida con `HfApi().upload_folder(repo_id="WalkerRD/agropapa-ai", repo_type="space", ...)` desde Python (no usar el comando `hf`), sin `Dockerfile` ni `.dockerignore`.
 - Los archivos binarios van con **git-lfs** (`*.keras`, `*.joblib` y las fotos de `modelos/`).
 

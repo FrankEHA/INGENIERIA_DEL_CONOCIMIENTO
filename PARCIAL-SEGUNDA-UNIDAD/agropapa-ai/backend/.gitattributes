@@ -1,3 +1,7 @@
+# Fines de línea LF en todos los archivos de texto: con CRLF (Windows), apt no encuentra
+# "ffmpeg\r" de packages.txt y el build del Space falla.
+* text=auto eol=lf
+
 # Binarios de los modelos con git-lfs (Hugging Face rechaza binarios fuera de LFS/Xet).
 *.keras filter=lfs diff=lfs merge=lfs -text
 *.joblib filter=lfs diff=lfs merge=lfs -text
