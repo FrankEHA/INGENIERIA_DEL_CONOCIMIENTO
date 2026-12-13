@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+registros/
+tests/
+requirements-dev.txt
+pytest.ini
+convertir_imagen.py
+modelos/texto/modelo_bert/
+modelos/imagen/modelo_imagen_entrenamiento.keras
+modelos/*/__pycache__/
+*.tmp.keras

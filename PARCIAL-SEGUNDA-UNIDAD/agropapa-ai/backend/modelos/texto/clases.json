@@ -22,8 +22,22 @@
     "tizon_temprano_papa"
   ],
   "umbral_confianza": 0.5,
-  "umbral_papa": 0.5,
+  "umbral_papa": 0.7,
   "min_terminos": 2,
+  "otros_cultivos": [
+    "arroz",
+    "mango",
+    "vid",
+    "uva",
+    "fresa",
+    "frutilla",
+    "arándano",
+    "cafeto",
+    "cafetal",
+    "cacao",
+    "maíz"
+  ],
+  "nota_otros_cultivos": "Si el texto nombra uno de estos cultivos (también en plural), queda fuera de dominio. \"café\" no está en la lista porque se usa como color (\"manchas cafés\").",
   "modelo_embeddings": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
   "bert_max_len": 128,
   "eleccion": "decisión del equipo (2026-12-12): TF-IDF + LR, mejor F1 macro en test (0.7816) y no confunde \"manchas cafés con anillos concéntricos\" con roya del café"

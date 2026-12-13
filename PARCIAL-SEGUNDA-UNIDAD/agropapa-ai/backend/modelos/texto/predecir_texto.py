@@ -1,6 +1,6 @@
 
 # Módulo de texto del sistema AgroPapa AI: clasifica un texto (escrito o transcrito del audio)
-import json, os
+import json, os, re, unicodedata
 import numpy as np
 import joblib
 
@@ -47,6 +47,32 @@ por porque que se ser si sin sobre son su sus tal tambien te tiene tienen todo t
 '''.split())
 
 
+def _normalizar(texto):
+    """Minúsculas y sin tildes, igual que el TfidfVectorizer."""
+    return ''.join(ch for ch in unicodedata.normalize('NFKD', texto.lower()) if not unicodedata.combining(ch))
+
+
+def _formas(palabra):
+    """Singular y plurales de un nombre de cultivo: mango/mangos, vid/vides, maíz/maíces."""
+    w = _normalizar(palabra)
+    formas = {w, w + 's', w + 'es'}
+    if w.endswith('z'):
+        formas.add(w[:-1] + 'ces')
+    return formas
+
+
+# Nombres de otros cultivos: si el texto nombra uno, queda fuera de dominio ("café" no, porque es también un color).
+_OTROS_CULTIVOS = {forma: cultivo for cultivo in _INFO.get('otros_cultivos', []) for forma in _formas(cultivo)}
+
+
+def otro_cultivo(texto):
+    """Devuelve el primer cultivo distinto de la papa que nombra el texto, o None."""
+    for palabra in re.findall(r'\w+', _normalizar(texto)):
+        if palabra in _OTROS_CULTIVOS:
+            return _OTROS_CULTIVOS[palabra]
+    return None
+
+
 def terminos(texto):
     """Términos del texto presentes en el vocabulario del TfidfVectorizer (unigramas, sin palabras vacías)."""
     vec = _CACHE.setdefault('tfidf', joblib.load(os.path.join(_DIR, 'tfidf_lr.joblib'))).steps[0][1]
@@ -69,8 +95,11 @@ def predecir(texto, tipo=None):
     p3 = {c: p9[c] / prob_papa if prob_papa > 0 else 1 / len(CLASES_PAPA) for c in CLASES_PAPA}
     clase = max(p3, key=p3.get)
     terms = terminos(texto)
-    es_papa = prob_papa > UMBRAL_PAPA
-    if not es_papa:
+    cultivo = otro_cultivo(texto)
+    es_papa = prob_papa > UMBRAL_PAPA and cultivo is None
+    if cultivo:
+        motivo = f'el texto habla de otro cultivo ({cultivo}), no de la papa'
+    elif not es_papa:
         motivo = f'la probabilidad de que trate sobre la papa ({prob_papa:.2f}) no supera el umbral ({UMBRAL_PAPA})'
     elif len(terms) < MIN_TERMINOS:
         motivo = f'tiene {len(terms)} término(s) conocido(s) por el modelo y se necesitan al menos {MIN_TERMINOS}'
@@ -79,7 +108,7 @@ def predecir(texto, tipo=None):
     return {
         'modulo': 'texto', 'texto': texto, 'clase': clase, 'probabilidad': round(p3[clase], 4),
         'probabilidades': {c: round(v, 4) for c, v in p3.items()},
-        'prob_papa': round(prob_papa, 4), 'terminos': terms, 'es_papa': es_papa,
+        'prob_papa': round(prob_papa, 4), 'terminos': terms, 'otro_cultivo': cultivo, 'es_papa': es_papa,
         'en_dominio': motivo is None, 'motivo_fuera_de_dominio': motivo,
         'es_consulta': clase == 'buenas_practicas_papa',
         'clase_imagen': _INFO['equivalencia_imagen'].get(clase),

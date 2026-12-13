@@ -1,0 +1,5 @@
+# Desarrollo y pruebas en local (no se suben al Space).
+-r requirements.txt
+gradio==6.33.0
+pytest==9.2.0
+httpx==0.29.0

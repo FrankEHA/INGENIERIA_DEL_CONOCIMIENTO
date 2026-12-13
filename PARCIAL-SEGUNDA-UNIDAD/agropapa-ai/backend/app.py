@@ -1,23 +1,29 @@
 """API REST de AgroPapa AI.
 
-Endpoints de cada módulo (/salud, /imagen, /texto, /audio, /clima) y el diagnóstico
-integrado con fusión tardía (/diagnostico).
-Pendiente: la interfaz Gradio en /gradio (fase 3).
+Endpoints de cada módulo (/salud, /imagen, /texto, /audio, /clima), el diagnóstico
+integrado con fusión tardía (/diagnostico) y la interfaz Gradio en /gradio.
 
-Ejecutar en local:  uvicorn app:app --port 7860
+Ejecutar en local:  python app.py   (o: uvicorn app:app --port 7860)
 """
 from __future__ import annotations
 
+import faulthandler
 import os
 from contextlib import asynccontextmanager
 from typing import Literal
 
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
+faulthandler.enable()  # si el proceso cae por un error nativo, el log muestra la línea de Python
+
+try:  # ZeroGPU: `spaces` debe importarse antes que torch y antes de montar Gradio
+    import spaces  # noqa: F401
+except ImportError:  # pragma: no cover (Docker o local sin el paquete)
+    spaces = None
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -25,7 +31,7 @@ import registro
 import servicios
 from servicios import EntradaInvalida, ModuloNoDisponible
 
-VERSION_API = "0.2.0"
+VERSION_API = "0.3.0"
 IMAGEN_MAX_MB = 10
 AUDIO_MAX_MB = 25          # límite de tamaño; la duración máxima (config_audio.json) se valida al decodificar
 TEXTO_MAX_CARACTERES = 2000
@@ -102,6 +108,11 @@ async def _leer(archivo: UploadFile, max_mb: int, tipo: str) -> bytes:
 
 # ---------------------------------------------------------------- endpoints
 
+@app.get("/", include_in_schema=False)
+def inicio():
+    return RedirectResponse("/gradio/")
+
+
 @app.get("/salud")
 def salud():
     estado = "ok" if all(e["cargado"] for e in servicios.ESTADO.values()) else "degradado"
@@ -173,3 +184,22 @@ async def _en_hilo(funcion, *args):
     """La inferencia es bloqueante: se ejecuta en un hilo para no detener el servidor."""
     from starlette.concurrency import run_in_threadpool
     return await run_in_threadpool(funcion, *args)
+
+
+# ---------------------------------------------------------------- interfaz Gradio (plan B para la defensa)
+
+import gradio as gr  # noqa: E402
+
+import interfaz  # noqa: E402
+
+app = gr.mount_gradio_app(app, interfaz.crear(), path="/gradio", theme=interfaz.TEMA,
+                          footer_links=["api"], ssr_mode=False, max_file_size="25mb")
+app.zerogpu = True  # patrón de ZeroGPU con FastAPI: el Space sirve este objeto `app`
+
+
+if __name__ == "__main__":
+    # Space con SDK Gradio: Hugging Face ejecuta `python app.py` y espera el servidor en el puerto 7860.
+    import uvicorn
+
+    uvicorn.run(app, host=os.environ.get("GRADIO_SERVER_NAME", "0.0.0.0"),
+                port=int(os.environ.get("GRADIO_SERVER_PORT", 7860)))

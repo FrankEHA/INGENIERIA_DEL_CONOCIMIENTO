@@ -1,6 +1,6 @@
 # Progreso de AgroPapa AI
 
-*Última actualización: 12 de diciembre de 2026.*
+*Última actualización: 13 de diciembre de 2026.*
 
 ## Fases
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | 1 | Backend: rutas de los `predecir_*`, `servicios.py` y endpoints de cada módulo | **Hecha** |
 | 2 | `fusion.py`, `recomendaciones.json`, pruebas y `POST /diagnostico` | **Hecha** |
-| 3 | Gradio en `/gradio`, Dockerfile y prueba local con Docker | Pendiente |
+| 3 | Gradio en `/gradio`, Dockerfile y prueba local con Docker | **Hecha, falta la prueba en Docker** (Docker no está instalado en esta máquina) |
 | 4 | Frontend en React | Pendiente |
 | 5 | CI/CD y README final | Pendiente |
 
@@ -32,6 +32,21 @@
 - `POST /diagnostico`: recibe la foto y, opcionalmente, texto y audio, y opcionalmente Grad-CAM.
 - `backend/tests/test_fusion.py`: los 5 casos obligatorios y reglas adicionales. Resultado: 22 pruebas pasan.
 
+### Fase 3
+
+- `backend/interfaz.py`: Gradio en `/gradio` con 3 pestañas (Diagnóstico integrado, Módulos y Acerca de). La raíz `/` redirige a `/gradio/`.
+- `backend/Dockerfile`: `python:3.13-slim`, ffmpeg, usuario 1000 no root, puerto 7860 y Whisper tiny precargado en el build. Se agregó `.dockerignore`.
+- `backend/README.md`: encabezado YAML del Space (`sdk: docker`, `app_port: 7860`).
+- `.gitattributes` (raíz y `backend/`): git-lfs para `*.keras`, `*.joblib`, otros binarios y las fotos de `modelos/` (Hugging Face rechaza binarios fuera de LFS).
+- `backend/convertir_imagen.py`: pasó la verificación (60 imágenes, 100 % de concordancia, diferencia máxima 6.3e-3). Generó `modelo_imagen_f32.keras` (49 MB), que el servidor usa automáticamente.
+- Probado sin Docker: las dependencias fijadas se resuelven para Linux con Python 3.13, y un audio webm/opus funciona con ffmpeg.
+
+## Decisiones del 13 de diciembre
+
+1. Umbrales del texto: `umbral_papa` = 0.7 y `min_terminos` = 2.
+2. Lista de otros cultivos como regla de fuera de dominio: arroz, mango, vid, uva, fresa, frutilla, arándano, cafeto, cafetal, cacao y maíz, también en plural. "Café" no está en la lista porque se usa como color. Con esto, las 27 frases de prueba se clasifican bien en dominio.
+3. Se quitó `sentence-transformers`. Las dependencias de prueba pasaron a `requirements-dev.txt`.
+
 ## Decisiones del 12 de diciembre
 
 1. **Modelo de texto: TF-IDF + LR**, en lugar de embeddings. Tiene mejor F1 macro en test (0.78) y no confunde "manchas cafés con anillos concéntricos" con roya del café.
@@ -46,23 +61,17 @@
 
 ## Pendiente
 
-- **Fijar los umbrales del texto.** En `clases.json` siguen los provisionales: `umbral_papa` 0.5 y `min_terminos` 2. Se propuso 0.7 y 2, que dio 25 aciertos de dominio en 27 frases de prueba frente a 24 con 0.5.
-- **Textos de otros cultivos que pasan como papa** ("el arroz tiene manchas en forma de rombo", "los mangos tienen manchas negras"). Los umbrales no lo resuelven. Opción en evaluación: una lista de nombres de otros cultivos.
-- **El modelo de texto confunde clases:** acierta 8 de 13 frases de papa y confunde sobre todo rancha con tizón temprano.
-- **Verificar `recomendaciones.json`** contra el INIA (hoja volante sobre la rancha; compendio de papa, 2002) y SENASA, y cambiar `verificado` a `true`.
-- **`convertir_imagen.py`** (conversión de mixed_float16 a float32): no está escrito.
-- **Quitar `sentence-transformers` de `requirements.txt`**, porque ya no se usa MiniLM.
-- **Actualizar `AGENTS.md`** con las decisiones de hoy: audio de 2 minutos, TF-IDF en lugar de embeddings y que ya no se precarga MiniLM.
-- **`tests/test_contratos.py`** (fase 5).
+- **Prueba en Docker:** build, tamaño de la imagen, tiempo de arranque dentro del contenedor y webm. Necesita Docker Desktop (WSL2 y permisos de administrador) o un build en GitHub Actions.
+- **"El café tiene polvo anaranjado"** queda fuera de dominio solo porque su probabilidad (0.70) no supera el umbral 0.7. Está en el límite.
+- **El modelo de texto confunde rancha con tizón temprano:** acierta 8 de 13 frases de papa.
+- **Verificar `recomendaciones.json`** contra el INIA y SENASA, y cambiar `verificado` a `true`.
+- **Completar el equipo** en la pestaña "Acerca de" (`interfaz.py`).
+- **`tests/test_contratos.py`** y CI/CD (fase 5). GitHub Actions solo lee `.github/workflows/` en la raíz del repositorio de GitHub.
 
 ## Siguiente paso exacto
 
-Empezar la **fase 3**:
-
-1. Montar la interfaz Gradio en `/gradio`, dentro de `backend/app.py`, reutilizando `servicios.diagnosticar()`.
-2. Escribir `backend/Dockerfile`: `python:3.13-slim`, ffmpeg, usuario no root, puerto 7860 y precarga de Whisper tiny en el build.
-3. Escribir `backend/README.md` con el encabezado YAML de Hugging Face (`sdk: docker`, `app_port: 7860`).
-4. Construir la imagen y probar `/diagnostico` con un audio `webm`, que en local no funciona sin ffmpeg.
+1. Hacer la prueba en Docker: `docker build -t agropapa backend` y `docker run -p 7860:7860 agropapa`. Luego `/salud`, `/diagnostico` con una foto y con un webm.
+2. Empezar la **fase 4**: frontend en React (Vite, Tailwind y Recharts) que consuma la API.
 
 ## Cómo correr el backend en local
 

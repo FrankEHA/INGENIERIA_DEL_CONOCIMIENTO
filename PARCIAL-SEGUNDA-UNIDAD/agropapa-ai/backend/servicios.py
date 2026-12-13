@@ -18,6 +18,11 @@ from pathlib import Path
 
 import numpy as np
 
+try:  # ZeroGPU de Hugging Face; fuera de un Space ZeroGPU, @spaces.GPU no tiene efecto
+    import spaces
+except ImportError:  # pragma: no cover
+    spaces = None
+
 RAIZ = Path(__file__).resolve().parent
 DIR_MODELOS = RAIZ / "modelos"
 MODULOS = ("imagen", "serie", "texto", "audio")
@@ -33,6 +38,8 @@ WHISPER_POR_DEFECTO = "tiny"
 SAMPLE_RATE = 16000
 CLIMA_CACHE_S = int(os.environ.get("CLIMA_CACHE_S", 3 * 3600))
 PRECARGAR_SMALL = os.environ.get("PRECARGAR_WHISPER_SMALL", "0") == "1"
+EN_ZEROGPU = os.environ.get("SPACES_ZERO_GPU", "").lower() in ("1", "t", "true")
+GPU_DURACION_S = 60     # tiempo de GPU que se reserva por transcripción (cuenta para la cuota diaria)
 
 ESTADO: dict[str, dict] = {m: {"cargado": False, "error": None, "segundos_carga": None} for m in MODULOS}
 _BLOQUEOS = {m: threading.Lock() for m in MODULOS}
@@ -168,10 +175,18 @@ def _cargar_audio():
 
 def cargar() -> None:
     """Carga los cuatro módulos una sola vez (se llama al iniciar el servidor)."""
+    ESTADO["audio"]["zerogpu"] = EN_ZEROGPU
+    # Whisper (torch) se carga ANTES que TensorFlow: en Linux, si TensorFlow carga primero sus
+    # bibliotecas nativas (CUDA, abseil, protobuf), crear el pipeline de torch termina en segfault.
+    _cargar_modulo("audio", _cargar_audio)
+    import tensorflow as tf
+    try:  # TensorFlow siempre en CPU: la GPU de ZeroGPU es solo para Whisper
+        tf.config.set_visible_devices([], "GPU")
+    except RuntimeError as e:  # pragma: no cover (los dispositivos ya estaban inicializados)
+        print(f"[carga] no se pudo ocultar la GPU a TensorFlow: {e}", flush=True)
     _cargar_modulo("imagen", _cargar_imagen)
     _cargar_modulo("serie", _cargar_serie)
     _cargar_modulo("texto", _cargar_texto)
-    _cargar_modulo("audio", _cargar_audio)
 
 
 def _modulo(nombre: str):
@@ -237,6 +252,24 @@ def decodificar_audio(datos: bytes) -> np.ndarray:
     return y.astype(np.float32)
 
 
+def _con_gpu(funcion):
+    return spaces.GPU(duration=GPU_DURACION_S)(funcion) if spaces is not None else funcion
+
+
+@_con_gpu
+def transcribir_en_gpu(y: np.ndarray, modelo_id: str) -> tuple[str, float]:
+    """Transcribe con Whisper en la GPU de ZeroGPU: copia el modelo de CPU a cuda dentro de la función."""
+    import copy
+    import torch
+    import predecir_audio as pa
+    if not torch.cuda.is_available():
+        raise RuntimeError("no hay GPU disponible")
+    base = pa._asr(modelo_id)
+    asr = pa.crear_pipeline(copy.deepcopy(base.model).to("cuda"), device="cuda",
+                            tokenizer=base.tokenizer, feature_extractor=base.feature_extractor)
+    return pa.transcribir(y, modelo_id, asr=asr)
+
+
 def predecir_audio(datos: bytes, modelo: str = WHISPER_POR_DEFECTO) -> dict:
     mod = _modulo("audio")
     if modelo not in WHISPER:
@@ -248,8 +281,18 @@ def predecir_audio(datos: bytes, modelo: str = WHISPER_POR_DEFECTO) -> dict:
     if duracion < 0.5:
         raise EntradaInvalida("El audio es demasiado corto o está vacío.")
     t = time.perf_counter()
+    transcripcion, dispositivo, aviso = None, "cpu", None
+    if EN_ZEROGPU:
+        try:
+            transcripcion, dispositivo = transcribir_en_gpu(y, WHISPER[modelo]), "gpu"
+        except Exception as e:  # cuota agotada, cola llena o GPU no disponible: respaldo en CPU
+            aviso = f"La GPU no estuvo disponible ({type(e).__name__}); se transcribió en CPU."
+            print(f"[audio] {aviso} {e}", flush=True)
     with _BLOQUEOS["audio"]:
-        r = mod.predecir(y, WHISPER[modelo])
+        r = mod.predecir(y, WHISPER[modelo], transcripcion=transcripcion)
+    r["dispositivo"] = dispositivo
+    if aviso:
+        r["aviso"] = aviso
     r["tiempo_ms"] = round((time.perf_counter() - t) * 1000)
     return r
 
